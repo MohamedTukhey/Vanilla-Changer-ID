@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1768a8"><meta name="description" content="أدوات الفانيلا لقراءة ونسخ ID وإصلاح SPHE CRC"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>أدوات الفانيلا - Golden Crad</title>
+<style>
+:root{--bg:#e9edf2;--panel:#f4f6f8;--panel2:#fff;--line:#aeb8c4;--txt:#202832;--muted:#566575;--accent:#1768a8;--green:#16733d;--red:#a12626;--blue:#1768a8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px "Segoe UI",Tahoma,Arial,sans-serif}
+header{padding:10px 16px;background:#dce3eb;border-bottom:1px solid #9ba8b7;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:19px;margin:0;font-weight:600}header small{color:#4d5c6c}.wrap{max-width:1180px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:2px;flex-wrap:wrap;border-bottom:1px solid #8e9baa;margin-bottom:12px;background:#e2e7ed;padding:4px 4px 0}
+.tab{background:#e9edf2;color:#253241;border:1px solid #aeb8c4;border-bottom:0;padding:9px 14px;cursor:pointer;border-radius:4px 4px 0 0;font-weight:600}
+.tab.active{background:#fff;color:#124f7f;position:relative;margin-bottom:-1px;border-bottom:1px solid #fff}
+.page{display:none}.page.active{display:block}.panel{background:#f7f8fa;border:1px solid #aeb8c4;border-radius:4px;padding:12px;margin-bottom:10px;box-shadow:0 1px 1px #0000000a}
+h2{font-size:15px;margin:0 0 11px;color:#1b4f78;font-weight:600}h3{font-size:14px;margin:0 0 9px;color:#34485c}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:4px;min-width:120px;flex:1}
+label{color:#344354;font-size:12px}input,select,textarea{background:#fff;color:#18232e;border:1px solid #8999aa;border-radius:2px;padding:7px;min-width:0;width:100%;font:inherit}
+input[type=checkbox]{width:auto;accent-color:#1768a8}.check{display:flex;align-items:center;gap:6px;color:#263746;font-size:12px}
+button{border:1px solid #8798aa;background:linear-gradient(#fff,#e8edf2);color:#172b3d;padding:7px 11px;border-radius:3px;cursor:pointer;font:13px "Segoe UI",Tahoma,Arial,sans-serif}
+button:hover{border-color:#3679ad;background:#e7f1fa}button.primary{background:linear-gradient(#e8f3fc,#cbdff0);border-color:#6c9fc6;color:#123d60}button.danger{background:linear-gradient(#fff1f1,#f0dada);border-color:#c28b8b;color:#7e2020}button:disabled{opacity:.45;cursor:not-allowed}
+.note{color:var(--muted);font-size:12px;line-height:1.5}.status{padding:8px 10px;background:#fff;border:1px solid #aeb8c4;border-radius:2px;color:#263746;white-space:pre-wrap;overflow-wrap:anywhere;min-height:34px}
+.good{color:var(--green)}.bad{color:var(--red)}.muted{color:var(--muted)}.mono,textarea.mono{font-family:Consolas,monospace;direction:ltr;text-align:left}
+table{direction:ltr;border-collapse:collapse;width:100%;font-family:Consolas,monospace;font-size:12px;background:#fff}th,td{border:1px solid #c2cbd4;padding:5px;text-align:left;white-space:pre}th{color:#263c50;background:#e5ebf1;position:sticky;top:0}
+.scroll{overflow:auto;max-height:360px;border:1px solid #aeb8c4;border-radius:2px}pre{white-space:pre-wrap;overflow-wrap:anywhere}.fileinfo{color:#566575;font-size:12px;margin-top:4px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:7px}.panel{padding:9px}.tab{padding:8px 9px;font-size:12px}header{padding:10px}}
+</style></head>
+<body>
+<header><div><h1>أدوات الفانيلا</h1><small>Golden Crad · Vanilla BIN ID Tools</small></div></header>
+<div class="wrap">
+<div class="tabs">
+<button class="tab active" data-tab="vanilla">أدوات الفانيلا</button>
+</div>
+<section class="page active" id="vanilla">
+<div class="panel"><h2>ملفات سوفت الفانيلا</h2><div class="grid">
+<div class="field"><label>ملف الفانيلا الأصلي</label><input type="file" id="vOrig" accept=".bin,.BIN,.rom,.ROM,.img,.IMG,application/octet-stream"><div class="fileinfo" id="vOrigInfo">لم يتم تحميل أي ملف. اختر ملف BIN من تطبيق الملفات / التنزيلات.</div></div>
+<div class="field"><label>ملف الفانيلا المستهدف</label><input type="file" id="vTarget" accept=".bin,.BIN,.rom,.ROM,.img,.IMG,application/octet-stream"><div class="fileinfo" id="vTargetInfo">لم يتم تحميل أي ملف. اختر ملف BIN من تطبيق الملفات / التنزيلات.</div></div></div></div>
+<div class="panel"><h2>معرّفات ID المكتشفة و SPHE CRC</h2>
+<div class="row"><div class="field" style="max-width:220px"><label>طول ID (بايت):</label><input id="vLen" type="number" min="1" value="25"></div><button id="scanVanilla" class="primary">فحص واكتشاف IDs</button></div>
+<div class="row" style="margin-top:10px"><label class="check"><input type="checkbox" id="vCrc" checked>إصلاح SPHE CRC بعد نسخ ID</label><label class="check"><input type="checkbox" id="vVerify" checked>التحقق من الملف بعد الحفظ</label></div>
+<div class="scroll" style="margin-top:12px"><table id="scanTable"><thead><tr><th>المصدر</th><th>التوقيع</th><th>إزاحة التوقيع</th><th>إزاحة ID</th><th>القيمة</th></tr></thead><tbody></tbody></table></div>
+<div class="field" style="margin-top:12px"><label for="vOutputName">اسم التعديل (بدون امتداد):</label><input id="vOutputName" type="text" value="Vanilla_ID_Modified" placeholder="اكتب اسم ملف السوفت الناتج"><div class="note">سيتم تنزيل ملف BIN واحد فقط بالاسم الذي تكتبه.</div></div>
+<div class="row" style="margin-top:12px"><button id="vCopy" class="primary">نسخ ID وحفظ BIN</button><button id="vCopyBlock">نسخ كتلة 256 بايت</button><button id="vRepair">إصلاح CRC فقط</button></div>
+<div class="status" id="vStatus" style="margin-top:12px">لم يتم تحميل ملفات الفانيلا.</div>
+</div>
+</section>
+
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const files={vOrig:null,vTarget:null};
+let scanResults=[];
+const fmt=n=>Number(n).toLocaleString('en-US');
+const hex=n=>Number(n).toString(16).toUpperCase().padStart(8,'0');
+const bytesHex=a=>Array.from(a,x=>x.toString(16).toUpperCase().padStart(2,'0')).join(' ');
+function status(msg,kind=''){const e=$('vStatus');e.textContent=msg;e.className='status '+kind;}
+function setInfo(id,f){$(id).textContent=f?`${f.name} · ${fmt(f.data.length)} bytes`:'لم يتم تحميل أي ملف.';}
+function downloadBin(data,name){const blob=new Blob([data],{type:'application/octet-stream'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+function outputName(){let n=($('vOutputName').value||'').trim();if(!n)throw Error('اكتب اسم التعديل أولاً.');n=n.replace(/[\\/:*?"<>|]/g,'_').replace(/\.bin$/i,'').trim();if(!n||n==='.'||n==='..')throw Error('اسم الملف غير صالح.');return n+'.bin';}
+function crc32mpeg(data){let crc=0xffffffff;for(const b of data){crc^=b<<24;for(let i=0;i<8;i++)crc=(crc&0x80000000)?((crc<<1)^0x04c11db7)>>>0:(crc<<1)>>>0;}return crc>>>0;}
+function findSPHE(data){for(let i=0;i+256<=data.length;i++)if(data[i]===0x53&&data[i+1]===0x50&&data[i+2]===0x48&&data[i+3]===0x45)return i;return -1;}
+function repairSPHE(data){const o=findSPHE(data);if(o<0)throw Error('لم يتم العثور على كتلة SPHE كاملة لإصلاح CRC.');const view=new DataView(data.buffer,data.byteOffset+o,256);const old=view.getUint32(252,true),value=crc32mpeg(data.subarray(o,o+252));view.setUint32(252,value,true);return {offset:o,old,value};}
+function findAll(data,sig){const out=[];for(let i=0;i<=data.length-sig.length;i++){let ok=true;for(let j=0;j<sig.length;j++)if(data[i+j]!==sig[j]){ok=false;break;}if(ok)out.push(i);}return out;}
+function scanFile(key){const f=files[key];if(!f)return[];const out=[];for(const o of findAll(f.data,[0x53,0x50,0x48,0x45,0x31,0x35])){const id=o+17,n=25;if(id+n<=f.data.length)out.push({key,source:key==='vOrig'?'السوفت الأصلي':'السوفت المستهدف',signature:'SPHE15',sigOffset:o,idOffset:id,length:n,value:bytesHex(f.data.subarray(id,id+n))});}const n=Number($('vLen').value)||25;for(const o of findAll(f.data,[0x42,0x49,0x4e,0x5f,0x30,0x53])){const id=o+6;if(id+n<=f.data.length)out.push({key,source:key==='vOrig'?'السوفت الأصلي':'السوفت المستهدف',signature:'BIN_0S',sigOffset:o,idOffset:id,length:n,value:bytesHex(f.data.subarray(id,id+n))});}return out;}
+function renderScan(){const tb=$('scanTable').querySelector('tbody');tb.innerHTML='';for(const r of scanResults){const tr=document.createElement('tr');for(const val of [r.source,r.signature,'0x'+hex(r.sigOffset),'0x'+hex(r.idOffset),r.value]){const td=document.createElement('td');td.textContent=val;tr.appendChild(td);}tb.appendChild(tr);}}
+function refreshSummary(){const lines=[];for(const k of ['vOrig','vTarget']){const f=files[k];if(!f){lines.push((k==='vOrig'?'الأصلي':'المستهدف')+': لم يتم تحميله');continue;}const o=findSPHE(f.data);lines.push(`${k==='vOrig'?'الأصلي':'المستهدف'}: ${f.name} (${fmt(f.data.length)} بايت)`);if(o>=0){const v=new DataView(f.data.buffer,f.data.byteOffset+o,256).getUint32(252,true),c=crc32mpeg(f.data.subarray(o,o+252));lines.push('SPHE CRC: '+(v===c?'سليم':'يحتاج إصلاح'));}}
+ if(files.vOrig&&files.vTarget){scanResults=[...scanFile('vOrig'),...scanFile('vTarget')];renderScan();const a=bestRecord('vOrig'),b=bestRecord('vTarget');if(a&&b)lines.push(`تم اكتشاف ${a.signature} في الملفين. جاهز لنسخ ID.`);else lines.push('لم يتم العثور على ID متوافق في الملفين.');}
+ status(lines.join('\n'));}
+function bestRecord(key){return scanResults.find(x=>x.key===key&&x.signature==='SPHE15')||scanResults.find(x=>x.key===key&&x.signature==='BIN_0S')||null;}
+for(const [input,key,info] of [['vOrig','vOrig','vOrigInfo'],['vTarget','vTarget','vTargetInfo']]){$(input).addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const ab=await f.arrayBuffer();if(!ab.byteLength)throw Error('الملف فارغ.');files[key]={name:f.name,data:new Uint8Array(ab)};setInfo(info,files[key]);refreshSummary();}catch(err){status(err.message,'bad');}});}
+$('scanVanilla').onclick=()=>{try{if(!files.vOrig&&!files.vTarget)throw Error('حمّل ملفاً واحداً على الأقل للفحص.');const n=Number($('vLen').value);if(!Number.isInteger(n)||n<1)throw Error('طول ID غير صحيح.');scanResults=[...scanFile('vOrig'),...scanFile('vTarget')];renderScan();status(`اكتمل الفحص: تم العثور على ${scanResults.length} سجل ID.`,'good');}catch(e){status(e.message,'bad');}};
+$('vCopy').onclick=()=>{try{
+ if(!files.vOrig||!files.vTarget)throw Error('حمّل السوفت الأصلي أولاً ثم السوفت المستهدف.');
+ scanResults=[...scanFile('vOrig'),...scanFile('vTarget')];renderScan();
+ const src=bestRecord('vOrig'),dst=bestRecord('vTarget');
+ if(!src||!dst)throw Error('لم يتم العثور على ID مناسب في الملفين. جرّب فحص واكتشاف IDs وتأكد من نوع السوفت.');
+ if(src.signature!==dst.signature)throw Error('نوع توقيع ID مختلف بين الملف الأصلي والمستهدف؛ لن يتم النسخ لتجنب إفساد السوفت.');
+ if(src.length!==dst.length)throw Error('طول ID في الملفين غير متطابق.');
+ const out=new Uint8Array(files.vTarget.data);out.set(files.vOrig.data.subarray(src.idOffset,src.idOffset+src.length),dst.idOffset);
+ let crcMsg='لم يتم تعديل CRC.';if($('vCrc').checked){const c=repairSPHE(out);crcMsg=`تم إصلاح SPHE CRC: 0x${hex(c.old)} ← 0x${hex(c.value)}.`;}
+ if($('vVerify').checked){if(out.length!==files.vTarget.data.length)throw Error('فشل التحقق من حجم الملف.');for(let i=0;i<src.length;i++)if(out[dst.idOffset+i]!==files.vOrig.data[src.idOffset+i])throw Error('فشل التحقق من بايتات ID بعد النسخ.');}
+ const name=outputName();downloadBin(out,name);files.vTarget={name,data:out};setInfo('vTargetInfo',files.vTarget);refreshSummary();status(`تم نسخ ID بنجاح.\nالمصدر: 0x${hex(src.idOffset)}\nالمستهدف: 0x${hex(dst.idOffset)}\nالطول: ${src.length} بايت\n${crcMsg}\nتم تنزيل ملف واحد فقط: ${name}`,'good');
+ }catch(e){status(e.message,'bad');}};
+$('vCopyBlock').onclick=()=>{try{if(!files.vOrig||!files.vTarget)throw Error('حمّل الملف الأصلي والمستهدف أولاً.');const a=findSPHE(files.vOrig.data),b=findSPHE(files.vTarget.data);if(a<0||b<0)throw Error('لم يتم العثور على كتلة SPHE كاملة في الملفين.');const out=new Uint8Array(files.vTarget.data);out.set(files.vOrig.data.subarray(a,a+256),b);if($('vCrc').checked)repairSPHE(out);const name=outputName();downloadBin(out,name);files.vTarget={name,data:out};setInfo('vTargetInfo',files.vTarget);refreshSummary();status('تم نسخ كتلة 256 بايت وتنزيل '+name,'good');}catch(e){status(e.message,'bad');}};
+$('vRepair').onclick=()=>{try{if(!files.vTarget)throw Error('حمّل السوفت المستهدف أولاً.');const out=new Uint8Array(files.vTarget.data),c=repairSPHE(out),name=outputName();downloadBin(out,name);files.vTarget={name,data:out};setInfo('vTargetInfo',files.vTarget);refreshSummary();status(`تم إصلاح CRC عند 0x${hex(c.offset)} وتنزيل ${name}`,'good');}catch(e){status(e.message,'bad');}};
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('SW registration failed',err)));}
+</script></body></html>
