@@ -1,87 +1,1095 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1768a8"><meta name="description" content="أدوات الفانيلا لقراءة ونسخ ID وإصلاح SPHE CRC"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أدوات الفانيلا - Golden Crad</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e9edf2;--panel:#f4f6f8;--panel2:#fff;--line:#aeb8c4;--txt:#202832;--muted:#566575;--accent:#1768a8;--green:#16733d;--red:#a12626;--blue:#1768a8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px "Segoe UI",Tahoma,Arial,sans-serif}
-header{padding:10px 16px;background:#dce3eb;border-bottom:1px solid #9ba8b7;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{font-size:19px;margin:0;font-weight:600}header small{color:#4d5c6c}.wrap{max-width:1180px;margin:0 auto;padding:12px}
-.tabs{display:flex;gap:2px;flex-wrap:wrap;border-bottom:1px solid #8e9baa;margin-bottom:12px;background:#e2e7ed;padding:4px 4px 0}
-.tab{background:#e9edf2;color:#253241;border:1px solid #aeb8c4;border-bottom:0;padding:9px 14px;cursor:pointer;border-radius:4px 4px 0 0;font-weight:600}
-.tab.active{background:#fff;color:#124f7f;position:relative;margin-bottom:-1px;border-bottom:1px solid #fff}
-.page{display:none}.page.active{display:block}.panel{background:#f7f8fa;border:1px solid #aeb8c4;border-radius:4px;padding:12px;margin-bottom:10px;box-shadow:0 1px 1px #0000000a}
-h2{font-size:15px;margin:0 0 11px;color:#1b4f78;font-weight:600}h3{font-size:14px;margin:0 0 9px;color:#34485c}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:4px;min-width:120px;flex:1}
-label{color:#344354;font-size:12px}input,select,textarea{background:#fff;color:#18232e;border:1px solid #8999aa;border-radius:2px;padding:7px;min-width:0;width:100%;font:inherit}
-input[type=checkbox]{width:auto;accent-color:#1768a8}.check{display:flex;align-items:center;gap:6px;color:#263746;font-size:12px}
-button{border:1px solid #8798aa;background:linear-gradient(#fff,#e8edf2);color:#172b3d;padding:7px 11px;border-radius:3px;cursor:pointer;font:13px "Segoe UI",Tahoma,Arial,sans-serif}
-button:hover{border-color:#3679ad;background:#e7f1fa}button.primary{background:linear-gradient(#e8f3fc,#cbdff0);border-color:#6c9fc6;color:#123d60}button.danger{background:linear-gradient(#fff1f1,#f0dada);border-color:#c28b8b;color:#7e2020}button:disabled{opacity:.45;cursor:not-allowed}
-.note{color:var(--muted);font-size:12px;line-height:1.5}.status{padding:8px 10px;background:#fff;border:1px solid #aeb8c4;border-radius:2px;color:#263746;white-space:pre-wrap;overflow-wrap:anywhere;min-height:34px}
-.good{color:var(--green)}.bad{color:var(--red)}.muted{color:var(--muted)}.mono,textarea.mono{font-family:Consolas,monospace;direction:ltr;text-align:left}
-table{direction:ltr;border-collapse:collapse;width:100%;font-family:Consolas,monospace;font-size:12px;background:#fff}th,td{border:1px solid #c2cbd4;padding:5px;text-align:left;white-space:pre}th{color:#263c50;background:#e5ebf1;position:sticky;top:0}
-.scroll{overflow:auto;max-height:360px;border:1px solid #aeb8c4;border-radius:2px}pre{white-space:pre-wrap;overflow-wrap:anywhere}.fileinfo{color:#566575;font-size:12px;margin-top:4px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:7px}.panel{padding:9px}.tab{padding:8px 9px;font-size:12px}header{padding:10px}}
-</style></head>
-<body>
-<header><div><h1>أدوات الفانيلا</h1><small>Golden Crad · Vanilla BIN ID Tools</small></div></header>
-<div class="wrap">
-<div class="tabs">
-<button class="tab active" data-tab="vanilla">أدوات الفانيلا</button>
-</div>
-<section class="page active" id="vanilla">
-<div class="panel"><h2>ملفات سوفت الفانيلا</h2><div class="grid">
-<div class="field"><label>ملف الفانيلا الأصلي</label><input type="file" id="vOrig" accept=".bin,.BIN,.rom,.ROM,.img,.IMG,application/octet-stream"><div class="fileinfo" id="vOrigInfo">لم يتم تحميل أي ملف. اختر ملف BIN من تطبيق الملفات / التنزيلات.</div></div>
-<div class="field"><label>ملف الفانيلا المستهدف</label><input type="file" id="vTarget" accept=".bin,.BIN,.rom,.ROM,.img,.IMG,application/octet-stream"><div class="fileinfo" id="vTargetInfo">لم يتم تحميل أي ملف. اختر ملف BIN من تطبيق الملفات / التنزيلات.</div></div></div></div>
-<div class="panel"><h2>معرّفات ID المكتشفة و SPHE CRC</h2>
-<div class="row"><div class="field" style="max-width:220px"><label>طول ID (بايت):</label><input id="vLen" type="number" min="1" value="25"></div><button id="scanVanilla" class="primary">فحص واكتشاف IDs</button></div>
-<div class="row" style="margin-top:10px"><label class="check"><input type="checkbox" id="vCrc" checked>إصلاح SPHE CRC بعد نسخ ID</label><label class="check"><input type="checkbox" id="vVerify" checked>التحقق من الملف بعد الحفظ</label></div>
-<div class="scroll" style="margin-top:12px"><table id="scanTable"><thead><tr><th>المصدر</th><th>التوقيع</th><th>إزاحة التوقيع</th><th>إزاحة ID</th><th>القيمة</th></tr></thead><tbody></tbody></table></div>
-<div class="field" style="margin-top:12px"><label for="vOutputName">اسم التعديل (بدون امتداد):</label><input id="vOutputName" type="text" value="Vanilla_ID_Modified" placeholder="اكتب اسم ملف السوفت الناتج"><div class="note">سيتم تنزيل ملف BIN واحد فقط بالاسم الذي تكتبه.</div></div>
-<div class="row" style="margin-top:12px"><button id="vCopy" class="primary">نسخ ID وحفظ BIN</button><button id="vCopyBlock">نسخ كتلة 256 بايت</button><button id="vRepair">إصلاح CRC فقط</button></div>
-<div class="status" id="vStatus" style="margin-top:12px">لم يتم تحميل ملفات الفانيلا.</div>
-</div>
-</section>
+  :root {
+    --navy-dark: #061838;
+    --navy-mid: #0b2d6b;
+    --blue-bright: #0d6efd;
+    --blue-header: #103a7d;
+    --bg-page: #edf2f8;
+    --text-main: #1a2639;
+  }
 
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ================= HEADER BANNER ================= */
+  .hero-header {
+    background: radial-gradient(circle at 50% 50%, #1557b8 0%, #092456 58%, #04122e 100%);
+    color: #fff;
+    padding: 10px 14px;
+    border-bottom: 3px solid #1e6de0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(56, 152, 255, 0.18) 48%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    direction: ltr;
+    flex-wrap: nowrap;
+  }
+
+  .satellite-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
+  }
+
+  .brand-titles {
+    text-align: center;
+  }
+
+  .brand-gold {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.05;
+    background: linear-gradient(180deg, #fff176 0%, #ffca28 45%, #f57f17 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.65));
+    white-space: nowrap;
+  }
+
+  .brand-sub {
+    font-size: 15px;
+    font-weight: 700;
+    font-style: italic;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.7);
+    white-space: nowrap;
+  }
+
+  .crown-icon {
+    width: 50px;
+    height: 42px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
+  }
+
+  /* ================= ACTIVE TAB BAR ================= */
+  .tab-bar-wrapper {
+    background: linear-gradient(180deg, #dbe6f4 0%, #edf2f8 100%);
+    border-bottom: 2px solid #2b7de9;
+    display: flex;
+    justify-content: center;
+    padding-top: 6px;
+  }
+
+  .active-tab-pill {
+    background: linear-gradient(180deg, #1d75e8 0%, #0c47a1 100%);
+    color: #fff;
+    padding: 6px 26px;
+    border-radius: 12px 12px 0 0;
+    font-size: 15px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #4994f5;
+    border-bottom: none;
+  }
+
+  /* ================= MAIN CONTAINER ================= */
+  .container {
+    max-width: 1240px;
+    width: 100%;
+    margin: 12px auto;
+    padding: 0 12px;
+    flex: 1;
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1px solid #c3d1e4;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(15, 39, 74, 0.07);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .card-header {
+    background: linear-gradient(90deg, #1557b8 0%, #0a2e6d 100%);
+    color: #ffffff;
+    padding: 7px 14px;
+    font-size: 14.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-body {
+    padding: 10px 12px;
+  }
+
+  /* ================= HORIZONTAL FILE PICKERS ================= */
+  .files-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .file-box {
+    background: #f5f8fc;
+    border: 1px solid #d4dfed;
+    border-radius: 8px;
+    padding: 8px 10px;
+    min-width: 0;
+  }
+
+  .file-box label.title-lbl {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #162942;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .custom-file-input {
+    display: flex;
+    align-items: stretch;
+    background: #ffffff;
+    border: 1px solid #b5c4d8;
+    border-radius: 7px;
+    overflow: hidden;
+    cursor: pointer;
+    min-width: 0;
+  }
+
+  .file-placeholder {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 8px;
+    font-size: 11.5px;
+    color: #6c7d93;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+  }
+
+  .file-placeholder.has-file {
+    color: #0d3b7a;
+    font-weight: 700;
+    direction: ltr;
+    justify-content: flex-start;
+  }
+
+  .file-btn-badge {
+    background: linear-gradient(180deg, #27374d 0%, #162232 100%);
+    color: #ffffff;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  input[type="file"].hidden-input {
+    display: none;
+  }
+
+  /* ================= HORIZONTAL SCAN CONTROLS ================= */
+  .controls-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .checks-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .custom-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1a2b42;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .custom-check input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: #1565d8;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .scan-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .len-box {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #b5c4d8;
+    border-radius: 7px;
+    padding: 3px 8px;
+    gap: 5px;
+  }
+
+  .len-box label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #243752;
+    white-space: nowrap;
+  }
+
+  .len-box input {
+    width: 48px;
+    border: 1px solid #d0dbe8;
+    border-radius: 5px;
+    padding: 2px 4px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    text-align: center;
+    color: #0d3b7a;
+    font-size: 13px;
+  }
+
+  /* ================= TABLE (SINGLE LINE ROWS) ================= */
+  .table-wrap {
+    border: 1px solid #b8c7dc;
+    border-radius: 8px;
+    overflow-x: auto;
+    max-height: 240px;
+    margin-bottom: 10px;
+    background: #fff;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  thead th {
+    background: linear-gradient(180deg, #1b4b91 0%, #10336b 100%);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 7px 10px;
+    text-align: center;
+    border-left: 1px solid rgba(255,255,255,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 7px 10px;
+    text-align: center;
+    border-bottom: 1px solid #dce4ef;
+    border-left: 1px solid #dce4ef;
+    color: #1f2f46;
+    white-space: nowrap;
+  }
+
+  tbody td.mono-cell {
+    font-family: Consolas, Monaco, monospace;
+    direction: ltr;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0d3b7a;
+    white-space: nowrap;
+  }
+
+  tbody td.empty-msg {
+    color: #6c7d93;
+    padding: 12px;
+    font-weight: 600;
+  }
+
+  /* ================= HORIZONTAL ACTION BUTTONS & FILENAME ================= */
+  .actions-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .output-name-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .output-name-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1a2b42;
+    white-space: nowrap;
+  }
+
+  .input-with-icon {
+    position: relative;
+    flex: 1;
+    max-width: 220px;
+  }
+
+  .input-with-icon input {
+    width: 100%;
+    padding: 5px 10px 5px 28px;
+    border: 1px solid #b5c4d8;
+    border-radius: 7px;
+    font-family: Consolas, 'Cairo', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #15253b;
+    direction: ltr;
+    text-align: center;
+  }
+
+  .input-with-icon .edit-ico {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #4f6480;
+    pointer-events: none;
+    font-size: 12px;
+  }
+
+  .buttons-cluster {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 7px;
+    padding: 7px 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255,255,255,0.28);
+    transition: transform 0.12s, filter 0.15s;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    filter: brightness(1.07);
+    transform: translateY(-1px);
+  }
+
+  .btn-blue {
+    background: linear-gradient(180deg, #1b74e4 0%, #0d4cb5 100%);
+  }
+
+  .btn-green {
+    background: linear-gradient(180deg, #21a637 0%, #107521 100%);
+  }
+
+  .btn-purple {
+    background: linear-gradient(180deg, #7e42d6 0%, #5220a3 100%);
+  }
+
+  .btn-orange {
+    background: linear-gradient(180deg, #e87c1e 0%, #b85306 100%);
+  }
+
+  /* ================= STATUS BAR ================= */
+  .status-banner {
+    background: #dff6e4;
+    border: 1.5px solid #75c989;
+    border-radius: 9px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .status-banner.bad {
+    background: #fde8e8;
+    border-color: #e58a8a;
+  }
+
+  .status-banner.good {
+    background: #d8f5df;
+    border-color: #5ec276;
+  }
+
+  .status-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #18a83c;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: bold;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .status-banner.bad .status-icon {
+    background: #d93025;
+  }
+
+  .status-text {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #135e26;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+  }
+
+  .status-banner.bad .status-text {
+    color: #8a1c1c;
+  }
+
+  /* ================= FOOTER ================= */
+  .app-footer {
+    background: linear-gradient(90deg, #061838 0%, #0c2c66 50%, #061838 100%);
+    color: #ffffff;
+    padding: 8px 16px;
+    border-top: 2px solid #1e6de0;
+    font-size: 11.5px;
+    margin-top: auto;
+  }
+
+  .footer-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .footer-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 640px) {
+    .brand-area {
+      gap: 8px;
+    }
+    .brand-gold {
+      font-size: 20px;
+    }
+    .brand-sub {
+      font-size: 12px;
+    }
+    .satellite-icon, .crown-icon {
+      width: 34px;
+      height: 32px;
+    }
+    .btn {
+      padding: 6px 9px;
+      font-size: 11.5px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header class="hero-header">
+  <div class="hero-inner">
+    <div class="brand-area">
+      <svg class="satellite-icon" viewBox="0 0 64 64" fill="none">
+        <path d="M40 10C48.8 10 56 17.2 56 26" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+        <path d="M40 17C45 17 49 21 49 26" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+        <path d="M18 22C12 28 12 38 18 44L34 28C28 22 24 16 18 22Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+        <path d="M15 25C10 31 11 40 17 46L37 26C31 20 21 19 15 25Z" fill="#f8fafc"/>
+        <line x1="27" y1="35" x2="38" y2="24" stroke="#475569" stroke-width="2.5"/>
+        <circle cx="39" cy="23" r="3" fill="#38bdf8"/>
+        <path d="M22 41L16 54H32L26 41" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+        <rect x="12" y="53" width="24" height="4" rx="2" fill="#94a3b8"/>
+      </svg>
+
+      <div class="brand-titles">
+        <div class="brand-gold">Mohamed_Tukhey</div>
+        <div class="brand-sub">Vanilla Tools</div>
+      </div>
+
+      <svg class="crown-icon" viewBox="0 0 64 56" fill="none">
+        <defs>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff59d"/>
+            <stop offset="50%" stop-color="#ffca28"/>
+            <stop offset="100%" stop-color="#e65100"/>
+          </linearGradient>
+        </defs>
+        <path d="M8 42L4 16L20 28L32 10L44 28L60 16L56 42H8Z" fill="url(#goldGrad)" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="8" y="44" width="48" height="6" rx="3" fill="url(#goldGrad)" stroke="#b45309" stroke-width="1.5"/>
+        <circle cx="4" cy="14" r="3.5" fill="#fde047"/>
+        <circle cx="32" cy="8" r="4" fill="#fde047"/>
+        <circle cx="60" cy="14" r="3.5" fill="#fde047"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== ACTIVE TAB ==================== -->
+<div class="tab-bar-wrapper">
+  <div class="active-tab-pill">
+    <span>⚙️</span>
+    <span>أدوات الفانيلا</span>
+  </div>
 </div>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+<main class="container">
+
+  <!-- Card 1: File Upload -->
+  <section class="card">
+    <div class="card-header">
+      <span>📁</span>
+      <span>ملفات سوفت الفانيلا</span>
+    </div>
+    <div class="card-body">
+      <div class="files-grid">
+        <div class="file-box">
+          <label class="title-lbl" for="vOrig">ملف الفانيلا الأصلي</label>
+          <label class="custom-file-input" for="vOrig">
+            <span class="file-placeholder" id="vOrigInfo">اختر ملف BIN من جهازك...</span>
+            <span class="file-btn-badge">📂 اختيار</span>
+          </label>
+          <input class="hidden-input" type="file" id="vOrig" accept=".bin,.BIN,.rom,.ROM,.img,.IMG,application/octet-stream">
+        </div>
+
+        <div class="file-box">
+          <label class="title-lbl" for="vTarget">ملف الفانيلا المستهدف</label>
+          <label class="custom-file-input" for="vTarget">
+            <span class="file-placeholder" id="vTargetInfo">اختر ملف BIN من جهازك...</span>
+            <span class="file-btn-badge">📂 اختيار</span>
+          </label>
+          <input class="hidden-input" type="file" id="vTarget" accept=".bin,.BIN,.rom,.ROM,.img,.IMG,application/octet-stream">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Card 2: Scan, Table & Actions -->
+  <section class="card">
+    <div class="card-header">
+      <span>🔍</span>
+      <span>معرّفات ID المكتشفة و SPHE CRC</span>
+    </div>
+    <div class="card-body">
+
+      <div class="controls-bar">
+        <div class="checks-group">
+          <label class="custom-check">
+            <input type="checkbox" id="vVerify" checked>
+            <span>التحقق من الملف بعد الحفظ</span>
+          </label>
+          <label class="custom-check">
+            <input type="checkbox" id="vCrc" checked>
+            <span>إصلاح SPHE CRC بعد نسخ ID</span>
+          </label>
+        </div>
+
+        <div class="scan-group">
+          <button id="scanVanilla" class="btn btn-blue">
+            <span>🔍</span>
+            <span>فحص واكتشاف IDs</span>
+          </button>
+
+          <div class="len-box">
+            <label for="vLen">طول ID (بايت):</label>
+            <input id="vLen" type="number" min="1" max="64" value="5">
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="scanTable">
+          <thead>
+            <tr>
+              <th>المصدر</th>
+              <th>التوقيع</th>
+              <th>إزاحة التوقيع</th>
+              <th>إزاحة ID</th>
+              <th>القيمة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="5" class="empty-msg">لم يتم الفحص بعد...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="actions-bar">
+        <div class="output-name-group">
+          <label for="vOutputName">اسم التعديل (بدون امتداد):</label>
+          <div class="input-with-icon">
+            <input id="vOutputName" type="text" value="Vanilla_ID_Modified" placeholder="Vanilla_ID_Modified">
+            <span class="edit-ico">✏️</span>
+          </div>
+        </div>
+
+        <div class="buttons-cluster">
+          <button id="vCopy" class="btn btn-green">
+            <span>📥</span>
+            <span>نسخ ID وحفظ BIN</span>
+          </button>
+          <button id="vCopyBlock" class="btn btn-purple">
+            <span>📋</span>
+            <span>نسخ كتلة 256 بايت</span>
+          </button>
+          <button id="vRepair" class="btn btn-orange">
+            <span>🔧</span>
+            <span>إصلاح CRC فقط</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Status Banner -->
+  <div class="status-banner" id="vStatusBox">
+    <div class="status-icon" id="vStatusIcon">✓</div>
+    <div class="status-text" id="vStatus">جاهز للاستخدام ...</div>
+  </div>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="app-footer">
+  <div class="footer-inner">
+    <div class="footer-item">
+      <span>تعمل على جميع الأجهزة</span>
+      <span>🤖</span>
+    </div>
+
+    <div class="footer-item">
+      <span>أداة قوية وسهلة لإدارة وتعديل ملفات الفانيلا</span>
+    </div>
+
+    <div class="footer-item" style="direction: ltr;">
+      <span>⭐</span>
+      <span>Mohamed_Tukhey © 2026</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== LOGIC SCRIPT ==================== -->
 <script>
 'use strict';
-const $=id=>document.getElementById(id);
-const files={vOrig:null,vTarget:null};
-let scanResults=[];
-const fmt=n=>Number(n).toLocaleString('en-US');
-const hex=n=>Number(n).toString(16).toUpperCase().padStart(8,'0');
-const bytesHex=a=>Array.from(a,x=>x.toString(16).toUpperCase().padStart(2,'0')).join(' ');
-function status(msg,kind=''){const e=$('vStatus');e.textContent=msg;e.className='status '+kind;}
-function setInfo(id,f){$(id).textContent=f?`${f.name} · ${fmt(f.data.length)} bytes`:'لم يتم تحميل أي ملف.';}
-function downloadBin(data,name){const blob=new Blob([data],{type:'application/octet-stream'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
-function outputName(){let n=($('vOutputName').value||'').trim();if(!n)throw Error('اكتب اسم التعديل أولاً.');n=n.replace(/[\\/:*?"<>|]/g,'_').replace(/\.bin$/i,'').trim();if(!n||n==='.'||n==='..')throw Error('اسم الملف غير صالح.');return n+'.bin';}
-function crc32mpeg(data){let crc=0xffffffff;for(const b of data){crc^=b<<24;for(let i=0;i<8;i++)crc=(crc&0x80000000)?((crc<<1)^0x04c11db7)>>>0:(crc<<1)>>>0;}return crc>>>0;}
-function findSPHE(data){for(let i=0;i+256<=data.length;i++)if(data[i]===0x53&&data[i+1]===0x50&&data[i+2]===0x48&&data[i+3]===0x45)return i;return -1;}
-function repairSPHE(data){const o=findSPHE(data);if(o<0)throw Error('لم يتم العثور على كتلة SPHE كاملة لإصلاح CRC.');const view=new DataView(data.buffer,data.byteOffset+o,256);const old=view.getUint32(252,true),value=crc32mpeg(data.subarray(o,o+252));view.setUint32(252,value,true);return {offset:o,old,value};}
-function findAll(data,sig){const out=[];for(let i=0;i<=data.length-sig.length;i++){let ok=true;for(let j=0;j<sig.length;j++)if(data[i+j]!==sig[j]){ok=false;break;}if(ok)out.push(i);}return out;}
-function scanFile(key){const f=files[key];if(!f)return[];const out=[];for(const o of findAll(f.data,[0x53,0x50,0x48,0x45,0x31,0x35])){const id=o+17,n=25;if(id+n<=f.data.length)out.push({key,source:key==='vOrig'?'السوفت الأصلي':'السوفت المستهدف',signature:'SPHE15',sigOffset:o,idOffset:id,length:n,value:bytesHex(f.data.subarray(id,id+n))});}const n=Number($('vLen').value)||25;for(const o of findAll(f.data,[0x42,0x49,0x4e,0x5f,0x30,0x53])){const id=o+6;if(id+n<=f.data.length)out.push({key,source:key==='vOrig'?'السوفت الأصلي':'السوفت المستهدف',signature:'BIN_0S',sigOffset:o,idOffset:id,length:n,value:bytesHex(f.data.subarray(id,id+n))});}return out;}
-function renderScan(){const tb=$('scanTable').querySelector('tbody');tb.innerHTML='';for(const r of scanResults){const tr=document.createElement('tr');for(const val of [r.source,r.signature,'0x'+hex(r.sigOffset),'0x'+hex(r.idOffset),r.value]){const td=document.createElement('td');td.textContent=val;tr.appendChild(td);}tb.appendChild(tr);}}
-function refreshSummary(){const lines=[];for(const k of ['vOrig','vTarget']){const f=files[k];if(!f){lines.push((k==='vOrig'?'الأصلي':'المستهدف')+': لم يتم تحميله');continue;}const o=findSPHE(f.data);lines.push(`${k==='vOrig'?'الأصلي':'المستهدف'}: ${f.name} (${fmt(f.data.length)} بايت)`);if(o>=0){const v=new DataView(f.data.buffer,f.data.byteOffset+o,256).getUint32(252,true),c=crc32mpeg(f.data.subarray(o,o+252));lines.push('SPHE CRC: '+(v===c?'سليم':'يحتاج إصلاح'));}}
- if(files.vOrig&&files.vTarget){scanResults=[...scanFile('vOrig'),...scanFile('vTarget')];renderScan();const a=bestRecord('vOrig'),b=bestRecord('vTarget');if(a&&b)lines.push(`تم اكتشاف ${a.signature} في الملفين. جاهز لنسخ ID.`);else lines.push('لم يتم العثور على ID متوافق في الملفين.');}
- status(lines.join('\n'));}
-function bestRecord(key){return scanResults.find(x=>x.key===key&&x.signature==='SPHE15')||scanResults.find(x=>x.key===key&&x.signature==='BIN_0S')||null;}
-for(const [input,key,info] of [['vOrig','vOrig','vOrigInfo'],['vTarget','vTarget','vTargetInfo']]){$(input).addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const ab=await f.arrayBuffer();if(!ab.byteLength)throw Error('الملف فارغ.');files[key]={name:f.name,data:new Uint8Array(ab)};setInfo(info,files[key]);refreshSummary();}catch(err){status(err.message,'bad');}});}
-$('scanVanilla').onclick=()=>{try{if(!files.vOrig&&!files.vTarget)throw Error('حمّل ملفاً واحداً على الأقل للفحص.');const n=Number($('vLen').value);if(!Number.isInteger(n)||n<1)throw Error('طول ID غير صحيح.');scanResults=[...scanFile('vOrig'),...scanFile('vTarget')];renderScan();status(`اكتمل الفحص: تم العثور على ${scanResults.length} سجل ID.`,'good');}catch(e){status(e.message,'bad');}};
-$('vCopy').onclick=()=>{try{
- if(!files.vOrig||!files.vTarget)throw Error('حمّل السوفت الأصلي أولاً ثم السوفت المستهدف.');
- scanResults=[...scanFile('vOrig'),...scanFile('vTarget')];renderScan();
- const src=bestRecord('vOrig'),dst=bestRecord('vTarget');
- if(!src||!dst)throw Error('لم يتم العثور على ID مناسب في الملفين. جرّب فحص واكتشاف IDs وتأكد من نوع السوفت.');
- if(src.signature!==dst.signature)throw Error('نوع توقيع ID مختلف بين الملف الأصلي والمستهدف؛ لن يتم النسخ لتجنب إفساد السوفت.');
- if(src.length!==dst.length)throw Error('طول ID في الملفين غير متطابق.');
- const out=new Uint8Array(files.vTarget.data);out.set(files.vOrig.data.subarray(src.idOffset,src.idOffset+src.length),dst.idOffset);
- let crcMsg='لم يتم تعديل CRC.';if($('vCrc').checked){const c=repairSPHE(out);crcMsg=`تم إصلاح SPHE CRC: 0x${hex(c.old)} ← 0x${hex(c.value)}.`;}
- if($('vVerify').checked){if(out.length!==files.vTarget.data.length)throw Error('فشل التحقق من حجم الملف.');for(let i=0;i<src.length;i++)if(out[dst.idOffset+i]!==files.vOrig.data[src.idOffset+i])throw Error('فشل التحقق من بايتات ID بعد النسخ.');}
- const name=outputName();downloadBin(out,name);files.vTarget={name,data:out};setInfo('vTargetInfo',files.vTarget);refreshSummary();status(`تم نسخ ID بنجاح.\nالمصدر: 0x${hex(src.idOffset)}\nالمستهدف: 0x${hex(dst.idOffset)}\nالطول: ${src.length} بايت\n${crcMsg}\nتم تنزيل ملف واحد فقط: ${name}`,'good');
- }catch(e){status(e.message,'bad');}};
-$('vCopyBlock').onclick=()=>{try{if(!files.vOrig||!files.vTarget)throw Error('حمّل الملف الأصلي والمستهدف أولاً.');const a=findSPHE(files.vOrig.data),b=findSPHE(files.vTarget.data);if(a<0||b<0)throw Error('لم يتم العثور على كتلة SPHE كاملة في الملفين.');const out=new Uint8Array(files.vTarget.data);out.set(files.vOrig.data.subarray(a,a+256),b);if($('vCrc').checked)repairSPHE(out);const name=outputName();downloadBin(out,name);files.vTarget={name,data:out};setInfo('vTargetInfo',files.vTarget);refreshSummary();status('تم نسخ كتلة 256 بايت وتنزيل '+name,'good');}catch(e){status(e.message,'bad');}};
-$('vRepair').onclick=()=>{try{if(!files.vTarget)throw Error('حمّل السوفت المستهدف أولاً.');const out=new Uint8Array(files.vTarget.data),c=repairSPHE(out),name=outputName();downloadBin(out,name);files.vTarget={name,data:out};setInfo('vTargetInfo',files.vTarget);refreshSummary();status(`تم إصلاح CRC عند 0x${hex(c.offset)} وتنزيل ${name}`,'good');}catch(e){status(e.message,'bad');}};
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('SW registration failed',err)));}
-</script></body></html>
+const $ = id => document.getElementById(id);
+const files = { vOrig: null, vTarget: null };
+let scanResults = [];
+
+const fmt = n => Number(n).toLocaleString('en-US');
+const hex = n => '0x' + Number(n).toString(16).toUpperCase().padStart(8, '0');
+const bytesHex = a => Array.from(a, x => x.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+
+function status(msg, kind = '') {
+  const e = $('vStatus');
+  const box = $('vStatusBox');
+  const ico = $('vStatusIcon');
+  e.textContent = msg;
+  box.className = 'status-banner ' + kind;
+  ico.textContent = kind === 'bad' ? '!' : '✓';
+}
+
+function setInfo(id, f) {
+  const el = $(id);
+  if (f) {
+    el.textContent = `${f.name} · ${fmt(f.data.length)} bytes`;
+    el.classList.add('has-file');
+  } else {
+    el.textContent = 'اختر ملف BIN من جهازك...';
+    el.classList.remove('has-file');
+  }
+}
+
+function downloadBin(data, name) {
+  const blob = new Blob([data], { type: 'application/octet-stream' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+function outputName() {
+  let n = ($('vOutputName').value || '').trim();
+  if (!n) throw Error('اكتب اسم التعديل أولاً.');
+  n = n.replace(/[\\/:*?"<>|]/g, '_').replace(/\.bin$/i, '').trim();
+  if (!n || n === '.' || n === '..') throw Error('اسم الملف غير صالح.');
+  return n + '.bin';
+}
+
+function crc32mpeg(data) {
+  let crc = 0xffffffff;
+  for (const b of data) {
+    crc ^= b << 24;
+    for (let i = 0; i < 8; i++) crc = (crc & 0x80000000) ? ((crc << 1) ^ 0x04c11db7) >>> 0 : (crc << 1) >>> 0;
+  }
+  return crc >>> 0;
+}
+
+function findAll(data, sig) {
+  const out = [];
+  for (let i = 0; i <= data.length - sig.length; i++) {
+    let ok = true;
+    for (let j = 0; j < sig.length; j++) if (data[i + j] !== sig[j]) { ok = false; break; }
+    if (ok) out.push(i);
+  }
+  return out;
+}
+
+function findSPHE(data) {
+  const matches = findAll(data, [0x53, 0x50, 0x48, 0x45]);
+  return matches.length === 1 ? matches[0] : (matches[0] ?? -1);
+}
+
+function repairSPHE(data) {
+  const matches = findAll(data, [0x53, 0x50, 0x48, 0x45]);
+  if (matches.length !== 1) throw Error('تعذر تحديد كتلة SPHE وحيدة لإصلاح CRC.');
+  const o = matches[0];
+  if (o + 256 > data.length) throw Error('كتلة SPHE خارج حدود الملف.');
+  const view = new DataView(data.buffer, data.byteOffset + o, 256);
+  const old = view.getUint32(252, true);
+  const value = crc32mpeg(data.subarray(o, o + 252));
+  view.setUint32(252, value, true);
+  return { offset: o, old, value };
+}
+
+function getIdLen() {
+  const n = Number($('vLen').value);
+  if (!Number.isInteger(n) || n < 1 || n > 64) throw Error('طول ID يجب أن يكون من 1 إلى 64 بايت.');
+  return n;
+}
+
+function scanFile(key) {
+  const f = files[key];
+  if (!f) return [];
+  const len = getIdLen();
+  const out = [];
+  const sourceLabel = key === 'vOrig' ? 'السوفت الأصلي' : 'السوفت المستهدف';
+
+  for (const o of findAll(f.data, [0x53, 0x50, 0x48, 0x45])) {
+    const id = o + 0x17;
+    if (id + len <= f.data.length) {
+      out.push({
+        key,
+        source: sourceLabel,
+        signature: 'SPHE',
+        sigOffset: o,
+        idOffset: id,
+        length: len,
+        value: bytesHex(f.data.subarray(id, id + len))
+      });
+    }
+  }
+
+  for (const o of findAll(f.data, [0x42, 0x49, 0x4e, 0x5f, 0x30, 0x53])) {
+    const id = o + 0x09;
+    if (id + len <= f.data.length) {
+      out.push({
+        key,
+        source: sourceLabel,
+        signature: 'BIN_0S',
+        sigOffset: o,
+        idOffset: id,
+        length: len,
+        value: bytesHex(f.data.subarray(id, id + len))
+      });
+    }
+  }
+  return out;
+}
+
+function renderScan() {
+  const tb = $('scanTable').querySelector('tbody');
+  tb.innerHTML = '';
+  if (!scanResults.length) {
+    tb.innerHTML = '<tr><td colspan="5" class="empty-msg">لم يتم العثور على سجلات مطابقة...</td></tr>';
+    return;
+  }
+  for (const r of scanResults) {
+    const tr = document.createElement('tr');
+    const cols = [
+      { txt: r.source, mono: false },
+      { txt: r.signature, mono: true },
+      { txt: hex(r.sigOffset), mono: true },
+      { txt: hex(r.idOffset), mono: true },
+      { txt: r.value, mono: true }
+    ];
+    for (const c of cols) {
+      const td = document.createElement('td');
+      td.textContent = c.txt;
+      if (c.mono) td.className = 'mono-cell';
+      tr.appendChild(td);
+    }
+    tb.appendChild(tr);
+  }
+}
+
+function refreshSummary() {
+  const lines = [];
+  for (const k of ['vOrig', 'vTarget']) {
+    const f = files[k];
+    if (!f) {
+      lines.push((k === 'vOrig' ? 'الأصلي' : 'المستهدف') + ': لم يتم تحميله');
+      continue;
+    }
+    const o = findSPHE(f.data);
+    lines.push(`${k === 'vOrig' ? 'الأصلي' : 'المستهدف'}: ${f.name} (${fmt(f.data.length)} بايت)`);
+    if (o >= 0 && o + 256 <= f.data.length) {
+      const v = new DataView(f.data.buffer, f.data.byteOffset + o, 256).getUint32(252, true);
+      const c = crc32mpeg(f.data.subarray(o, o + 252));
+      lines.push('SPHE CRC: ' + (v === c ? 'سليم' : 'يحتاج إصلاح'));
+    }
+  }
+  if (files.vOrig && files.vTarget) {
+    try {
+      scanResults = [...scanFile('vOrig'), ...scanFile('vTarget')];
+      renderScan();
+      const sBin = findAll(files.vOrig.data, [0x42, 0x49, 0x4e, 0x5f, 0x30, 0x53]);
+      const sSphe = findAll(files.vOrig.data, [0x53, 0x50, 0x48, 0x45]);
+      const dBin = findAll(files.vTarget.data, [0x42, 0x49, 0x4e, 0x5f, 0x30, 0x53]);
+      const dSphe = findAll(files.vTarget.data, [0x53, 0x50, 0x48, 0x45]);
+      if (sBin.length === 1 && sSphe.length === 1 && dBin.length === 1 && dSphe.length === 1) {
+        lines.push(`تم اكتشاف BIN_0S و SPHE في الملفين. جاهز لنسخ ID.`);
+      } else {
+        lines.push('تحذير: تأكد من وجود توقيع BIN_0S و SPHE مرة واحدة في كل ملف.');
+      }
+    } catch (_) {}
+  }
+  status(lines.join('\n'), 'good');
+}
+
+for (const [input, key, info] of [['vOrig', 'vOrig', 'vOrigInfo'], ['vTarget', 'vTarget', 'vTargetInfo']]) {
+  $(input).addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    try {
+      const ab = await f.arrayBuffer();
+      if (!ab.byteLength) throw Error('الملف فارغ.');
+      files[key] = { name: f.name, data: new Uint8Array(ab) };
+      setInfo(info, files[key]);
+      refreshSummary();
+    } catch (err) {
+      status(err.message, 'bad');
+    }
+  });
+}
+
+$('vLen').addEventListener('input', () => {
+  if (!files.vOrig && !files.vTarget) return;
+  try {
+    scanResults = [...scanFile('vOrig'), ...scanFile('vTarget')];
+    renderScan();
+  } catch (_) {}
+});
+
+$('scanVanilla').onclick = () => {
+  try {
+    if (!files.vOrig && !files.vTarget) throw Error('حمّل ملفاً واحداً على الأقل للفحص.');
+    getIdLen();
+    scanResults = [...scanFile('vOrig'), ...scanFile('vTarget')];
+    renderScan();
+    status(`اكتمل الفحص: تم العثور على ${scanResults.length} سجل ID.`, 'good');
+  } catch (e) {
+    status(e.message, 'bad');
+  }
+};
+
+$('vCopy').onclick = () => {
+  try {
+    if (!files.vOrig || !files.vTarget) throw Error('حمّل السوفت الأصلي أولاً ثم السوفت المستهدف.');
+    const len = getIdLen();
+    scanResults = [...scanFile('vOrig'), ...scanFile('vTarget')];
+    renderScan();
+
+    const sBin = findAll(files.vOrig.data, [0x42, 0x49, 0x4e, 0x5f, 0x30, 0x53]);
+    const sSphe = findAll(files.vOrig.data, [0x53, 0x50, 0x48, 0x45]);
+    const dBin = findAll(files.vTarget.data, [0x42, 0x49, 0x4e, 0x5f, 0x30, 0x53]);
+    const dSphe = findAll(files.vTarget.data, [0x53, 0x50, 0x48, 0x45]);
+
+    if (sBin.length !== 1 || sSphe.length !== 1 || dBin.length !== 1 || dSphe.length !== 1) {
+      throw Error('يجب اكتشاف BIN_0S و SPHE مرة واحدة في كل ملف.');
+    }
+
+    const sb = sBin[0] + 0x09;
+    const so = sSphe[0] + 0x17;
+    const db = dBin[0] + 0x09;
+    const to = dSphe[0] + 0x17;
+
+    if (
+      so + len > files.vOrig.data.length ||
+      sb + len > files.vOrig.data.length ||
+      to + len > files.vTarget.data.length ||
+      db + len > files.vTarget.data.length
+    ) {
+      throw Error('نطاق ID خارج حدود أحد الملفين.');
+    }
+
+    const srcA = files.vOrig.data.subarray(sb, sb + len);
+    const srcB = files.vOrig.data.subarray(so, so + len);
+    for (let i = 0; i < len; i++) {
+      if (srcA[i] !== srcB[i]) {
+        throw Error('نسختا ID في السوفت الأصلي غير متطابقتين؛ أوقفنا النسخ لحماية السوفت.');
+      }
+    }
+
+    const out = new Uint8Array(files.vTarget.data);
+    out.set(srcA, db);
+    out.set(srcB, to);
+
+    let crcMsg = 'لم يتم تعديل CRC.';
+    if ($('vCrc').checked) {
+      const c = repairSPHE(out);
+      crcMsg = `تم إصلاح SPHE CRC: ${hex(c.old)} ← ${hex(c.value)}.`;
+    }
+
+    if ($('vVerify').checked) {
+      if (out.length !== files.vTarget.data.length) throw Error('فشل التحقق من حجم الملف.');
+      for (let i = 0; i < len; i++) {
+        if (out[db + i] !== srcA[i] || out[to + i] !== srcB[i]) {
+          throw Error('فشل التحقق من بايتات ID بعد النسخ.');
+        }
+      }
+    }
+
+    const name = outputName();
+    downloadBin(out, name);
+    files.vTarget = { name, data: out };
+    setInfo('vTargetInfo', files.vTarget);
+    refreshSummary();
+    status(
+      `تم نسخ ID بنجاح (${len} بايت).\nBIN_0S: ${hex(sb)} → ${hex(db)}\nSPHE: ${hex(so)} → ${hex(to)}\nالقيمة: ${bytesHex(srcA)}\n${crcMsg}\nتم تنزيل الملف: ${name}`,
+      'good'
+    );
+  } catch (e) {
+    status(e.message, 'bad');
+  }
+};
+
+$('vCopyBlock').onclick = () => {
+  try {
+    if (!files.vOrig || !files.vTarget) throw Error('حمّل الملف الأصلي والمستهدف أولاً.');
+    const aMatches = findAll(files.vOrig.data, [0x53, 0x50, 0x48, 0x45]);
+    const bMatches = findAll(files.vTarget.data, [0x53, 0x50, 0x48, 0x45]);
+    if (aMatches.length !== 1 || bMatches.length !== 1) throw Error('يجب وجود توقيع SPHE وحيد في كل ملف.');
+    const a = aMatches[0], b = bMatches[0];
+    if (a + 256 > files.vOrig.data.length || b + 256 > files.vTarget.data.length) {
+      throw Error('كتلة SPHE خارج حدود الملف.');
+    }
+    const out = new Uint8Array(files.vTarget.data);
+    out.set(files.vOrig.data.subarray(a, a + 256), b);
+    if ($('vCrc').checked) repairSPHE(out);
+    const name = outputName();
+    downloadBin(out, name);
+    files.vTarget = { name, data: out };
+    setInfo('vTargetInfo', files.vTarget);
+    refreshSummary();
+    status('تم نسخ كتلة 256 بايت وتنزيل ' + name, 'good');
+  } catch (e) {
+    status(e.message, 'bad');
+  }
+};
+
+$('vRepair').onclick = () => {
+  try {
+    if (!files.vTarget) throw Error('حمّل السوفت المستهدف أولاً.');
+    const out = new Uint8Array(files.vTarget.data);
+    const c = repairSPHE(out);
+    const name = outputName();
+    downloadBin(out, name);
+    files.vTarget = { name, data: out };
+    setInfo('vTargetInfo', files.vTarget);
+    refreshSummary();
+    status(`تم إصلاح CRC عند ${hex(c.offset)} وتنزيل ${name}`, 'good');
+  } catch (e) {
+    status(e.message, 'bad');
+  }
+};
+</script>
+</body>
+</html>
