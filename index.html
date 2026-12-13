@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أدوات الفانيلا - Golden Crad</title>
+<title>أدوات الفانيلا - Mohamed_Tukhey</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -698,9 +698,9 @@
 
       <div class="actions-bar">
         <div class="output-name-group">
-          <label for="vOutputName">اسم التعديل (بدون امتداد):</label>
+          <label for="vOutputName"> اسم التعديل  :</label>
           <div class="input-with-icon">
-            <input id="vOutputName" type="text" value="Vanilla_ID_Modified" placeholder="Vanilla_ID_Modified">
+            <input id="vOutputName" type="text" value="" placeholder="Vanilla_ID_Modified">
             <span class="edit-ico">✏️</span>
           </div>
         </div>
@@ -930,14 +930,12 @@ function refreshSummary() {
     try {
       scanResults = [...scanFile('vOrig'), ...scanFile('vTarget')];
       renderScan();
-      const sBin = findAll(files.vOrig.data, [0x42, 0x49, 0x4e, 0x5f, 0x30, 0x53]);
       const sSphe = findAll(files.vOrig.data, [0x53, 0x50, 0x48, 0x45]);
-      const dBin = findAll(files.vTarget.data, [0x42, 0x49, 0x4e, 0x5f, 0x30, 0x53]);
       const dSphe = findAll(files.vTarget.data, [0x53, 0x50, 0x48, 0x45]);
-      if (sBin.length === 1 && sSphe.length === 1 && dBin.length === 1 && dSphe.length === 1) {
-        lines.push(`تم اكتشاف BIN_0S و SPHE في الملفين. جاهز لنسخ ID.`);
+      if (sSphe.length === 1 && dSphe.length === 1) {
+        lines.push('تم اكتشاف SPHE في الملفين. جاهز لنسخ ID.');
       } else {
-        lines.push('تحذير: تأكد من وجود توقيع BIN_0S و SPHE مرة واحدة في كل ملف.');
+        lines.push('تحذير: تأكد من وجود توقيع SPHE مرة واحدة في كل ملف.');
       }
     } catch (_) {}
   }
@@ -987,40 +985,42 @@ $('vCopy').onclick = () => {
     scanResults = [...scanFile('vOrig'), ...scanFile('vTarget')];
     renderScan();
 
-    const sBin = findAll(files.vOrig.data, [0x42, 0x49, 0x4e, 0x5f, 0x30, 0x53]);
     const sSphe = findAll(files.vOrig.data, [0x53, 0x50, 0x48, 0x45]);
-    const dBin = findAll(files.vTarget.data, [0x42, 0x49, 0x4e, 0x5f, 0x30, 0x53]);
     const dSphe = findAll(files.vTarget.data, [0x53, 0x50, 0x48, 0x45]);
 
-    if (sBin.length !== 1 || sSphe.length !== 1 || dBin.length !== 1 || dSphe.length !== 1) {
-      throw Error('يجب اكتشاف BIN_0S و SPHE مرة واحدة في كل ملف.');
+    if (sSphe.length !== 1 || dSphe.length !== 1) {
+      throw Error('يجب اكتشاف SPHE مرة واحدة في كل ملف.');
     }
 
-    const sb = sBin[0] + 0x09;
     const so = sSphe[0] + 0x17;
-    const db = dBin[0] + 0x09;
     const to = dSphe[0] + 0x17;
-
-    if (
-      so + len > files.vOrig.data.length ||
-      sb + len > files.vOrig.data.length ||
-      to + len > files.vTarget.data.length ||
-      db + len > files.vTarget.data.length
-    ) {
-      throw Error('نطاق ID خارج حدود أحد الملفين.');
+    if (so + len > files.vOrig.data.length || to + len > files.vTarget.data.length) {
+      throw Error('نطاق SPHE ID خارج حدود أحد الملفين.');
     }
 
-    const srcA = files.vOrig.data.subarray(sb, sb + len);
-    const srcB = files.vOrig.data.subarray(so, so + len);
-    for (let i = 0; i < len; i++) {
-      if (srcA[i] !== srcB[i]) {
-        throw Error('نسختا ID في السوفت الأصلي غير متطابقتين؛ أوقفنا النسخ لحماية السوفت.');
+    const srcSpheId = files.vOrig.data.subarray(so, so + len);
+    const out = new Uint8Array(files.vTarget.data);
+    out.set(srcSpheId, to);
+
+    const sBin = findAll(files.vOrig.data, [0x42, 0x49, 0x4e, 0x5f, 0x30, 0x53]);
+    const dBin = findAll(files.vTarget.data, [0x42, 0x49, 0x4e, 0x5f, 0x30, 0x53]);
+    let binMsg = 'BIN_0S: غير متوفر أو مكرر (تم النسخ عبر SPHE).';
+    let db = -1;
+
+    if (sBin.length === 1 && dBin.length === 1) {
+      const sb = sBin[0] + 0x09;
+      db = dBin[0] + 0x09;
+      if (sb + len <= files.vOrig.data.length && db + len <= files.vTarget.data.length) {
+        const srcBinId = files.vOrig.data.subarray(sb, sb + len);
+        for (let i = 0; i < len; i++) {
+          if (srcBinId[i] !== srcSpheId[i]) {
+            throw Error('نسختا ID (BIN_0S و SPHE) في السوفت الأصلي غير متطابقتين؛ أوقفنا النسخ لحماية السوفت.');
+          }
+        }
+        out.set(srcBinId, db);
+        binMsg = `BIN_0S: ${hex(sb)} → ${hex(db)}`;
       }
     }
-
-    const out = new Uint8Array(files.vTarget.data);
-    out.set(srcA, db);
-    out.set(srcB, to);
 
     let crcMsg = 'لم يتم تعديل CRC.';
     if ($('vCrc').checked) {
@@ -1031,8 +1031,11 @@ $('vCopy').onclick = () => {
     if ($('vVerify').checked) {
       if (out.length !== files.vTarget.data.length) throw Error('فشل التحقق من حجم الملف.');
       for (let i = 0; i < len; i++) {
-        if (out[db + i] !== srcA[i] || out[to + i] !== srcB[i]) {
-          throw Error('فشل التحقق من بايتات ID بعد النسخ.');
+        if (out[to + i] !== srcSpheId[i]) {
+          throw Error('فشل التحقق من بايتات SPHE ID بعد النسخ.');
+        }
+        if (db >= 0 && out[db + i] !== srcSpheId[i]) {
+          throw Error('فشل التحقق من بايتات BIN_0S ID بعد النسخ.');
         }
       }
     }
@@ -1043,7 +1046,7 @@ $('vCopy').onclick = () => {
     setInfo('vTargetInfo', files.vTarget);
     refreshSummary();
     status(
-      `تم نسخ ID بنجاح (${len} بايت).\nBIN_0S: ${hex(sb)} → ${hex(db)}\nSPHE: ${hex(so)} → ${hex(to)}\nالقيمة: ${bytesHex(srcA)}\n${crcMsg}\nتم تنزيل الملف: ${name}`,
+      `تم نسخ ID بنجاح (${len} بايت).\nSPHE: ${hex(so)} → ${hex(to)}\n${binMsg}\nالقيمة: ${bytesHex(srcSpheId)}\n${crcMsg}\nتم تنزيل الملف: ${name}`,
       'good'
     );
   } catch (e) {
