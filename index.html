@@ -3,783 +3,1625 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أدوات الفانيلا - Mohamed_Tukhey</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>Mohamed_Tukhey — Sunplus &amp; Vanilla Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --navy-dark: #061838;
-    --navy-mid: #0b2d6b;
-    --blue-bright: #0d6efd;
-    --blue-header: #103a7d;
-    --bg-page: #edf2f8;
-    --text-main: #1a2639;
-  }
+:root {
+  --surface: #f3f7fe;
+  --card: #ffffff;
+  --card-soft: #f7faff;
+  --border: #c9daf0;
+  --border-hi: #7aa7e8;
+  --text: #0b1e3d;
+  --muted: #526a8c;
+  --gold: #ffd43b;
+  --cyan: #38e8ff;
+  --blue-grad: linear-gradient(180deg, #2b85ff 0%, #0d50ba 100%);
+  --green-grad: linear-gradient(180deg, #29c75c 0%, #128236 100%);
+  --purple-grad: linear-gradient(180deg, #974ef2 0%, #5b1eb8 100%);
+  --orange-grad: linear-gradient(180deg, #ffa324 0%, #d96600 100%);
+  --dark-grad: linear-gradient(180deg, #243754 0%, #101c30 100%);
+}
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+*, *::before, *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
 
-  body {
-    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
-    background-color: var(--bg-page);
-    color: var(--text-main);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
+html, body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
 
-  /* ================= HEADER BANNER ================= */
-  .hero-header {
-    background: radial-gradient(circle at 50% 50%, #1557b8 0%, #092456 58%, #04122e 100%);
-    color: #fff;
-    padding: 10px 14px;
-    border-bottom: 3px solid #1e6de0;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-    position: relative;
-    overflow: hidden;
-  }
+body {
+  min-height: 100vh;
+  font-family: 'Cairo', system-ui, sans-serif;
+  color: var(--text);
+  background: radial-gradient(ellipse at 50% 0%, #174c9e 0%, #081c40 48%, #030a18 100%);
+  padding: 10px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
 
-  .hero-header::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(115deg, transparent 30%, rgba(56, 152, 255, 0.18) 48%, transparent 65%);
-    pointer-events: none;
-  }
+button, input, textarea { font: inherit; }
+button { border: 0; cursor: pointer; }
 
-  .hero-inner {
-    max-width: 1240px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
+/* نسبة عرض الصفحة 65% في المنتصف */
+.app-frame {
+  width: min(1480px, 100%);
+  zoom: 0.60;
+  -moz-transform: scale(0.65);
+  -moz-transform-origin: top center;
+  margin: 0 auto;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow:
+    0 24px 65px rgba(0, 7, 22, 0.72),
+    0 0 0 1px rgba(130, 188, 255, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  overflow: visible;
+}
+
+/* Header with Centered Wide Brand Logo */
+.hero-header {
+  border-radius: 22px 22px 0 0;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(56, 232, 255, 0.25), transparent 58%),
+    linear-gradient(95deg, #04122b 0%, #0b2d63 24%, #154fa3 50%, #0b2d63 76%, #04122b 100%);
+  padding: 14px 24px;
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 20px;
+  border-bottom: 2px solid #3c95ff;
+  position: relative;
+}
+
+.hero-header::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -2px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--gold), var(--cyan), transparent);
+  pointer-events: none;
+}
+
+.header-left {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+}
+
+.safe-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(5, 20, 48, 0.72);
+  border: 1px solid rgba(57, 217, 138, 0.65);
+}
+
+.safe-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #34e073, #169c47);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.safe-pill strong { display: block; font-size: 12px; color: #84ffbe; line-height: 1.15; }
+.safe-pill span { display: block; font-size: 10.5px; color: #cfe3ff; }
+
+.brand-center {
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-title {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: clamp(30px, 4.2vw, 46px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  padding: 3px 12px;
+  background: linear-gradient(180deg, #fff6bd 0%, #ffd43b 48%, #f59f00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.7));
+}
+
+.brand-crown {
+  -webkit-text-fill-color: initial;
+  font-size: clamp(24px, 3.2vw, 34px);
+}
+
+.brand-sub {
+  width: 100%;
+  text-align: center;
+  font-size: clamp(14px, 1.8vw, 17px);
+  font-weight: 900;
+  color: #dcebff;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* Mode Switcher Bar */
+.mode-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: linear-gradient(180deg, #dce9fb 0%, var(--surface) 100%);
+  padding: 9px 14px 11px;
+  border-bottom: 1.5px solid #c9daf0;
+}
+
+.mode-tab {
+  background: #ffffff;
+  color: var(--text);
+  border: 1.5px solid var(--border-hi);
+  border-radius: 999px;
+  padding: 7px 22px;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 3px 10px rgba(10, 36, 78, 0.08);
+  transition: 0.18s ease;
+}
+
+.mode-tab:hover {
+  background: #eaf2fd;
+  transform: translateY(-1px);
+}
+
+.mode-tab.active {
+  background: linear-gradient(180deg, #1d75e8 0%, #0c47a1 100%);
+  color: #ffffff;
+  border-color: #093275;
+  box-shadow: 0 5px 14px rgba(12, 71, 161, 0.28);
+}
+
+/* Workspace */
+.workspace {
+  padding: 12px 20px 16px;
+  display: grid;
+  gap: 13px;
+}
+
+.tab-panel {
+  display: none;
+  gap: 13px;
+}
+
+.tab-panel.active {
+  display: grid;
+}
+
+.panel-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 15px;
+  box-shadow: 0 8px 22px rgba(10, 36, 78, 0.07);
+}
+
+.panel-card.deck-overflow { overflow: visible; }
+.panel-card.clip-overflow { overflow: hidden; }
+
+.card-top {
+  border-radius: 13px 13px 0 0;
+  background: linear-gradient(90deg, #0b2f69 0%, #134b9c 50%, #0b2f69 100%);
+  color: #fff;
+  padding: 8px 15px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.card-top span.tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: #bfe0ff;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 2px 9px;
+  border-radius: 999px;
+  direction: ltr;
+}
+
+.card-inner {
+  padding: 13px 15px;
+}
+
+/* Controls Grid */
+.deck-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.vanilla-files-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.ctrl-group label.lbl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.file-box {
+  height: 40px;
+  display: flex;
+  align-items: stretch;
+  border: 1.5px solid var(--border-hi);
+  border-radius: 10px;
+  background: var(--card-soft);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.file-name-area {
+  flex: 1;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.file-name-area span:first-child {
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-name-area span.loaded {
+  color: #0d3b7a;
+  direction: ltr;
+}
+
+.size-chip {
+  font-family: 'Space Mono', monospace;
+  font-size: 10.5px;
+  background: #dfeaf9;
+  color: #0b2f69;
+  padding: 2px 6px;
+  border-radius: 6px;
+  direction: ltr;
+  flex-shrink: 0;
+}
+
+.btn-file-pick {
+  background: var(--dark-grad);
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 12.5px;
+  padding: 0 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.proc-select {
+  position: relative;
+  width: 100%;
+}
+
+.proc-bar-btn {
+  width: 100%;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #1d6bd6 0%, #0d3e87 100%);
+  border: 1.5px solid #092b61;
+  color: #fff;
+  padding: 0 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 12.5px;
+  box-shadow: 0 4px 12px rgba(13, 62, 135, 0.22);
+}
+
+.proc-bar-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.proc-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.proc-badge-hex {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  background: rgba(4, 18, 44, 0.45);
+  color: var(--gold);
+  border: 1px solid rgba(255, 212, 59, 0.35);
+  padding: 2px 7px;
+  border-radius: 6px;
+  direction: ltr;
+}
+
+.caret-ico {
+  font-size: 10px;
+  transition: transform 0.2s ease;
+}
+.proc-select.open .caret-ico { transform: rotate(180deg); }
+
+.proc-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  background: #ffffff;
+  border: 2px solid #1b65cc;
+  border-radius: 13px;
+  padding: 6px;
+  box-shadow: 0 16px 36px rgba(4, 18, 46, 0.32);
+  display: none;
+  gap: 5px;
+  z-index: 50;
+}
+
+.proc-select.open .proc-popover { display: grid; }
+
+.proc-item {
+  width: 100%;
+  background: #f4f8ff;
+  border: 1px solid #d4e3f7;
+  border-radius: 9px;
+  padding: 8px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: right;
+  color: var(--text);
+}
+
+.proc-item:hover {
+  background: #e3effe;
+  border-color: #2b85ff;
+}
+
+.proc-item.active {
+  background: linear-gradient(180deg, #1d6bd6 0%, #0d3e87 100%);
+  border-color: #092b61;
+  color: #fff;
+}
+
+.proc-item strong { display: block; font-size: 13px; }
+.proc-item small { display: block; font-size: 10.5px; opacity: 0.85; }
+.proc-item code {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  background: rgba(11, 30, 61, 0.08);
+  padding: 2px 7px;
+  border-radius: 6px;
+  direction: ltr;
+  flex-shrink: 0;
+}
+.proc-item.active code {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--gold);
+}
+
+.inline-combo {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.hex-field {
+  flex: 1;
+  width: 100%;
+  height: 40px;
+  background: var(--card-soft);
+  border: 1.5px solid var(--border-hi);
+  border-radius: 10px;
+  padding: 0 10px;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: var(--text);
+  direction: ltr;
+  outline: none;
+}
+
+.hex-field:focus {
+  background: #fff;
+  border-color: #1d6bd6;
+  box-shadow: 0 0 0 3px rgba(29, 107, 214, 0.14);
+}
+
+.gloss-btn {
+  height: 40px;
+  border-radius: 10px;
+  padding: 0 14px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(9, 30, 66, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.gloss-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.g-blue { background: var(--blue-grad); }
+.g-green { background: var(--green-grad); }
+.g-purple { background: var(--purple-grad); }
+.g-orange { background: var(--orange-grad); }
+
+/* Shared Telemetry Strip for Both Tabs */
+.telemetry-strip {
+  background: linear-gradient(180deg, #eaf2fd 0%, #dfeaf9 100%);
+  border-bottom: 1.5px solid var(--border);
+  padding: 9px 15px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+}
+
+.tele-cell {
+  background: #ffffff;
+  border: 1px solid #c5d7ef;
+  border-radius: 9px;
+  padding: 7px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.tele-cell span {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.tele-cell b {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: #0c3b82;
+  direction: ltr;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tele-cell b.ar {
+  font-family: 'Cairo', sans-serif;
+  direction: rtl;
+}
+
+.matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 12px;
+}
+
+.matrix-grid.single-line { grid-template-columns: 1fr; }
+
+.hex-terminal {
+  border-radius: 12px;
+  border: 1.5px solid #b9cfed;
+  background: #0b1b36;
+  overflow: hidden;
+}
+
+.term-bar {
+  background: linear-gradient(90deg, #102b57, #183f7d);
+  padding: 7px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #e6f0ff;
+}
+
+.term-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.term-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.term-badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--cyan);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 2px 8px;
+  border-radius: 6px;
+  direction: ltr;
+}
+
+textarea.term-input {
+  width: 100%;
+  height: 48px;
+  border: 0;
+  resize: vertical;
+  background: transparent;
+  color: #7dffbe;
+  padding: 9px 12px;
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  direction: ltr;
+  outline: none;
+}
+
+textarea.term-input::placeholder {
+  color: rgba(185, 214, 255, 0.45);
+  font-weight: 400;
+  font-family: 'Cairo', sans-serif;
+  direction: rtl;
+  font-size: 12px;
+}
+
+.bottom-dock {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1.5px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dock-keys, .dock-save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dock-save {
+  flex: 1 1 280px;
+  justify-content: flex-end;
+}
+
+.filename-pill {
+  height: 40px;
+  flex: 1 1 200px;
+  max-width: 340px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card-soft);
+  border: 1.5px solid var(--border-hi);
+  border-radius: 10px;
+  padding: 0 11px;
+}
+
+.filename-pill > span {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.filename-pill input {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font-family: 'Space Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  direction: ltr;
+  outline: none;
+}
+
+/* Vanilla Controls */
+.vanilla-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.checks-group, .scan-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.custom-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+  background: var(--card-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  height: 40px;
+}
+
+.custom-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #1565d8;
+  cursor: pointer;
+}
+
+.len-box {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  background: var(--card-soft);
+  border: 1.5px solid var(--border-hi);
+  border-radius: 10px;
+  padding: 0 10px;
+  gap: 6px;
+}
+
+.len-box label {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.len-box input {
+  width: 56px;
+  border: 1px solid #b5c4d8;
+  border-radius: 6px;
+  padding: 2px 5px;
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  text-align: center;
+  color: #0d3b7a;
+  font-size: 13px;
+  background: #fff;
+}
+
+.table-wrap {
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  overflow-x: auto;
+  max-height: 230px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+
+table.vanilla-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+table.vanilla-table thead th {
+  background: linear-gradient(180deg, #102b57 0%, #183f7d 100%);
+  color: #ffffff;
+  font-weight: 800;
+  padding: 8px 12px;
+  text-align: center;
+  border-left: 1px solid rgba(255,255,255,0.16);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+table.vanilla-table tbody td {
+  padding: 8px 12px;
+  text-align: center;
+  border-bottom: 1px solid #dce4ef;
+  border-left: 1px solid #dce4ef;
+  color: #1f2f46;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+table.vanilla-table tbody td.mono-cell {
+  font-family: 'Space Mono', monospace;
+  direction: ltr;
+  font-size: 12px;
+  color: #0d3b7a;
+}
+
+table.vanilla-table tbody td.empty-msg {
+  color: #6c7d93;
+  padding: 14px;
+}
+
+.hidden-input { display: none; }
+
+/* Status Strip */
+.status-strip {
+  background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+  border: 1.5px solid #22c55e;
+  border-radius: 11px;
+  padding: 9px 15px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #14532d;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.status-strip.bad {
+  background: linear-gradient(180deg, #fee2e2 0%, #fecaca 100%);
+  border-color: #ef4444;
+  color: #7f1d1d;
+}
+
+.status-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #16a34a;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.status-strip.bad .status-check {
+  background: #dc2626;
+}
+
+/* Footer */
+.brand-footer {
+  border-radius: 0 0 22px 22px;
+  background: linear-gradient(90deg, #04122b 0%, #0b2d63 50%, #04122b 100%);
+  color: #fff;
+  padding: 10px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border-top: 2px solid #2c7be5;
+}
+
+.brand-footer .gold { color: var(--gold); display: inline-flex; align-items: center; gap: 6px; }
+.brand-footer .mint { color: #7dffbe; display: inline-flex; align-items: center; gap: 6px; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  max-width: calc(100% - 24px);
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  pointer-events: none;
+  background: #08204a;
+  color: #fff;
+  border: 1.5px solid var(--cyan);
+  border-radius: 11px;
+  padding: 9px 18px;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+  transition: 0.25s ease;
+  z-index: 80;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 980px) {
+  .header-left {
+    position: static;
+    transform: none;
     justify-content: center;
-    flex-wrap: nowrap;
-    position: relative;
-    z-index: 1;
   }
-
-  .brand-area {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    direction: ltr;
-    flex-wrap: nowrap;
-  }
-
-  .satellite-icon {
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
-  }
-
-  .brand-titles {
-    text-align: center;
-  }
-
-  .brand-gold {
-    font-size: 26px;
-    font-weight: 800;
-    line-height: 1.05;
-    background: linear-gradient(180deg, #fff176 0%, #ffca28 45%, #f57f17 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.65));
-    white-space: nowrap;
-  }
-
-  .brand-sub {
-    font-size: 15px;
-    font-weight: 700;
-    font-style: italic;
-    color: #ffffff;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.7);
-    white-space: nowrap;
-  }
-
-  .crown-icon {
-    width: 50px;
-    height: 42px;
-    flex-shrink: 0;
-    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
-  }
-
-  /* ================= ACTIVE TAB BAR ================= */
-  .tab-bar-wrapper {
-    background: linear-gradient(180deg, #dbe6f4 0%, #edf2f8 100%);
-    border-bottom: 2px solid #2b7de9;
-    display: flex;
-    justify-content: center;
-    padding-top: 6px;
-  }
-
-  .active-tab-pill {
-    background: linear-gradient(180deg, #1d75e8 0%, #0c47a1 100%);
-    color: #fff;
-    padding: 6px 26px;
-    border-radius: 12px 12px 0 0;
-    font-size: 15px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    border: 1px solid #4994f5;
-    border-bottom: none;
-  }
-
-  /* ================= MAIN CONTAINER ================= */
-  .container {
-    max-width: 1240px;
-    width: 100%;
-    margin: 12px auto;
-    padding: 0 12px;
-    flex: 1;
-  }
-
-  .card {
-    background: #ffffff;
-    border: 1px solid #c3d1e4;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(15, 39, 74, 0.07);
-    margin-bottom: 12px;
-    overflow: hidden;
-  }
-
-  .card-header {
-    background: linear-gradient(90deg, #1557b8 0%, #0a2e6d 100%);
-    color: #ffffff;
-    padding: 7px 14px;
-    font-size: 14.5px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .card-body {
-    padding: 10px 12px;
-  }
-
-  /* ================= HORIZONTAL FILE PICKERS ================= */
-  .files-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .file-box {
-    background: #f5f8fc;
-    border: 1px solid #d4dfed;
-    border-radius: 8px;
-    padding: 8px 10px;
-    min-width: 0;
-  }
-
-  .file-box label.title-lbl {
-    display: block;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #162942;
-    margin-bottom: 5px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .custom-file-input {
-    display: flex;
-    align-items: stretch;
-    background: #ffffff;
-    border: 1px solid #b5c4d8;
-    border-radius: 7px;
-    overflow: hidden;
-    cursor: pointer;
-    min-width: 0;
-  }
-
-  .file-placeholder {
-    flex: 1;
-    min-width: 0;
-    padding: 6px 8px;
-    font-size: 11.5px;
-    color: #6c7d93;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: flex;
-    align-items: center;
-  }
-
-  .file-placeholder.has-file {
-    color: #0d3b7a;
-    font-weight: 700;
-    direction: ltr;
-    justify-content: flex-start;
-  }
-
-  .file-btn-badge {
-    background: linear-gradient(180deg, #27374d 0%, #162232 100%);
-    color: #ffffff;
-    padding: 6px 10px;
-    font-size: 11.5px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
-
-  input[type="file"].hidden-input {
-    display: none;
-  }
-
-  /* ================= HORIZONTAL SCAN CONTROLS ================= */
-  .controls-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 10px;
-  }
-
-  .checks-group {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .custom-check {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #1a2b42;
-    cursor: pointer;
-    user-select: none;
-    white-space: nowrap;
-  }
-
-  .custom-check input[type="checkbox"] {
-    width: 15px;
-    height: 15px;
-    accent-color: #1565d8;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
-  .scan-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .len-box {
-    display: flex;
-    align-items: center;
-    background: #ffffff;
-    border: 1px solid #b5c4d8;
-    border-radius: 7px;
-    padding: 3px 8px;
-    gap: 5px;
-  }
-
-  .len-box label {
-    font-size: 12px;
-    font-weight: 700;
-    color: #243752;
-    white-space: nowrap;
-  }
-
-  .len-box input {
-    width: 48px;
-    border: 1px solid #d0dbe8;
-    border-radius: 5px;
-    padding: 2px 4px;
-    font-family: 'Cairo', sans-serif;
-    font-weight: 700;
-    text-align: center;
-    color: #0d3b7a;
-    font-size: 13px;
-  }
-
-  /* ================= TABLE (SINGLE LINE ROWS) ================= */
-  .table-wrap {
-    border: 1px solid #b8c7dc;
-    border-radius: 8px;
-    overflow-x: auto;
-    max-height: 240px;
-    margin-bottom: 10px;
-    background: #fff;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12px;
-  }
-
-  thead th {
-    background: linear-gradient(180deg, #1b4b91 0%, #10336b 100%);
-    color: #ffffff;
-    font-weight: 700;
-    padding: 7px 10px;
-    text-align: center;
-    border-left: 1px solid rgba(255,255,255,0.2);
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    white-space: nowrap;
-  }
-
-  tbody td {
-    padding: 7px 10px;
-    text-align: center;
-    border-bottom: 1px solid #dce4ef;
-    border-left: 1px solid #dce4ef;
-    color: #1f2f46;
-    white-space: nowrap;
-  }
-
-  tbody td.mono-cell {
-    font-family: Consolas, Monaco, monospace;
-    direction: ltr;
-    font-size: 12px;
-    font-weight: 700;
-    color: #0d3b7a;
-    white-space: nowrap;
-  }
-
-  tbody td.empty-msg {
-    color: #6c7d93;
-    padding: 12px;
-    font-weight: 600;
-  }
-
-  /* ================= HORIZONTAL ACTION BUTTONS & FILENAME ================= */
-  .actions-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .output-name-group {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex: 1;
-    min-width: 220px;
-  }
-
-  .output-name-group label {
-    font-size: 12px;
-    font-weight: 700;
-    color: #1a2b42;
-    white-space: nowrap;
-  }
-
-  .input-with-icon {
-    position: relative;
-    flex: 1;
-    max-width: 220px;
-  }
-
-  .input-with-icon input {
-    width: 100%;
-    padding: 5px 10px 5px 28px;
-    border: 1px solid #b5c4d8;
-    border-radius: 7px;
-    font-family: Consolas, 'Cairo', sans-serif;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #15253b;
-    direction: ltr;
-    text-align: center;
-  }
-
-  .input-with-icon .edit-ico {
-    position: absolute;
-    left: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #4f6480;
-    pointer-events: none;
-    font-size: 12px;
-  }
-
-  .buttons-cluster {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    flex-wrap: wrap;
-  }
-
-  .btn {
-    border: none;
-    border-radius: 7px;
-    padding: 7px 12px;
-    font-family: 'Cairo', sans-serif;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #ffffff;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255,255,255,0.28);
-    transition: transform 0.12s, filter 0.15s;
-    white-space: nowrap;
-  }
-
-  .btn:hover {
-    filter: brightness(1.07);
-    transform: translateY(-1px);
-  }
-
-  .btn-blue {
-    background: linear-gradient(180deg, #1b74e4 0%, #0d4cb5 100%);
-  }
-
-  .btn-green {
-    background: linear-gradient(180deg, #21a637 0%, #107521 100%);
-  }
-
-  .btn-purple {
-    background: linear-gradient(180deg, #7e42d6 0%, #5220a3 100%);
-  }
-
-  .btn-orange {
-    background: linear-gradient(180deg, #e87c1e 0%, #b85306 100%);
-  }
-
-  /* ================= STATUS BAR ================= */
-  .status-banner {
-    background: #dff6e4;
-    border: 1.5px solid #75c989;
-    border-radius: 9px;
-    padding: 8px 12px;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .status-banner.bad {
-    background: #fde8e8;
-    border-color: #e58a8a;
-  }
-
-  .status-banner.good {
-    background: #d8f5df;
-    border-color: #5ec276;
-  }
-
-  .status-icon {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #18a83c;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    font-weight: bold;
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-
-  .status-banner.bad .status-icon {
-    background: #d93025;
-  }
-
-  .status-text {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #135e26;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    line-height: 1.45;
-  }
-
-  .status-banner.bad .status-text {
-    color: #8a1c1c;
-  }
-
-  /* ================= FOOTER ================= */
-  .app-footer {
-    background: linear-gradient(90deg, #061838 0%, #0c2c66 50%, #061838 100%);
-    color: #ffffff;
-    padding: 8px 16px;
-    border-top: 2px solid #1e6de0;
-    font-size: 11.5px;
-    margin-top: auto;
-  }
-
-  .footer-inner {
-    max-width: 1240px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .footer-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 600;
-  }
-
-  @media (max-width: 640px) {
-    .brand-area {
-      gap: 8px;
-    }
-    .brand-gold {
-      font-size: 20px;
-    }
-    .brand-sub {
-      font-size: 12px;
-    }
-    .satellite-icon, .crown-icon {
-      width: 34px;
-      height: 32px;
-    }
-    .btn {
-      padding: 6px 9px;
-      font-size: 11.5px;
-    }
-  }
+}
 </style>
 </head>
 <body>
 
-<!-- ==================== HEADER ==================== -->
-<header class="hero-header">
-  <div class="hero-inner">
-    <div class="brand-area">
-      <svg class="satellite-icon" viewBox="0 0 64 64" fill="none">
-        <path d="M40 10C48.8 10 56 17.2 56 26" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
-        <path d="M40 17C45 17 49 21 49 26" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
-        <path d="M18 22C12 28 12 38 18 44L34 28C28 22 24 16 18 22Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
-        <path d="M15 25C10 31 11 40 17 46L37 26C31 20 21 19 15 25Z" fill="#f8fafc"/>
-        <line x1="27" y1="35" x2="38" y2="24" stroke="#475569" stroke-width="2.5"/>
-        <circle cx="39" cy="23" r="3" fill="#38bdf8"/>
-        <path d="M22 41L16 54H32L26 41" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
-        <rect x="12" y="53" width="24" height="4" rx="2" fill="#94a3b8"/>
-      </svg>
-
-      <div class="brand-titles">
-        <div class="brand-gold">Mohamed_Tukhey</div>
-        <div class="brand-sub">Vanilla Tools</div>
+<div class="app-frame">
+  <!-- Header -->
+  <header class="hero-header">
+    <div class="brand-center">
+      <div class="brand-title">
+        <span class="brand-crown">👑</span>
+        <span>Mohamed_Tukhey</span>
       </div>
-
-      <svg class="crown-icon" viewBox="0 0 64 56" fill="none">
-        <defs>
-          <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#fff59d"/>
-            <stop offset="50%" stop-color="#ffca28"/>
-            <stop offset="100%" stop-color="#e65100"/>
-          </linearGradient>
-        </defs>
-        <path d="M8 42L4 16L20 28L32 10L44 28L60 16L56 42H8Z" fill="url(#goldGrad)" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/>
-        <rect x="8" y="44" width="48" height="6" rx="3" fill="url(#goldGrad)" stroke="#b45309" stroke-width="1.5"/>
-        <circle cx="4" cy="14" r="3.5" fill="#fde047"/>
-        <circle cx="32" cy="8" r="4" fill="#fde047"/>
-        <circle cx="60" cy="14" r="3.5" fill="#fde047"/>
-      </svg>
+      <div class="brand-sub">Sunplus &amp; Vanilla Studio</div>
     </div>
-  </div>
-</header>
+  </header>
 
-<!-- ==================== ACTIVE TAB ==================== -->
-<div class="tab-bar-wrapper">
-  <div class="active-tab-pill">
-    <span>⚙️</span>
-    <span>أدوات الفانيلا</span>
-  </div>
-</div>
+  <!-- Mode Tabs -->
+  <nav class="mode-bar" aria-label="أقسام الأدوات">
+    <button class="mode-tab active" id="tabSunplusBtn" data-tab="sunplus" type="button">
+      <span>🧠</span>
+      <span>تعديل ID المعالجات (1506 / 2507 / 2517)</span>
+    </button>
+    <button class="mode-tab" id="tabVanillaBtn" data-tab="vanilla" type="button">
+      <span>⚙️</span>
+      <span>أدوات الفانيلا (ID + SPHE CRC)</span>
+    </button>
+  </nav>
 
-<!-- ==================== MAIN CONTENT ==================== -->
-<main class="container">
+  <!-- Main Workspace -->
+  <main class="workspace">
 
-  <!-- Card 1: File Upload -->
-  <section class="card">
-    <div class="card-header">
-      <span>📁</span>
-      <span>ملفات سوفت الفانيلا</span>
-    </div>
-    <div class="card-body">
-      <div class="files-grid">
-        <div class="file-box">
-          <label class="title-lbl" for="vOrig">ملف الفانيلا الأصلي</label>
-          <label class="custom-file-input" for="vOrig">
-            <span class="file-placeholder" id="vOrigInfo">اختر ملف BIN من جهازك...</span>
-            <span class="file-btn-badge">📂 اختيار</span>
-          </label>
-          <input class="hidden-input" type="file" id="vOrig" accept=".bin,.BIN,.rom,.ROM,.img,.IMG,application/octet-stream">
+    <!-- ==================== TAB 1: SUNPLUS ID STUDIO ==================== -->
+    <div class="tab-panel active" id="panel-sunplus">
+      <section class="panel-card deck-overflow">
+        <div class="card-top">
+          <span>🎛️ شريط التحكم السريع (الملف · المعالج · الإزاحة · البحث)</span>
+          <span class="tag" id="fileSizeMeta">NO FILE LOADED</span>
         </div>
 
-        <div class="file-box">
-          <label class="title-lbl" for="vTarget">ملف الفانيلا المستهدف</label>
-          <label class="custom-file-input" for="vTarget">
-            <span class="file-placeholder" id="vTargetInfo">اختر ملف BIN من جهازك...</span>
-            <span class="file-btn-badge">📂 اختيار</span>
-          </label>
-          <input class="hidden-input" type="file" id="vTarget" accept=".bin,.BIN,.rom,.ROM,.img,.IMG,application/octet-stream">
-        </div>
-      </div>
-    </div>
-  </section>
+        <div class="card-inner">
+          <div class="deck-grid">
+            <!-- File -->
+            <div class="ctrl-group">
+              <label class="lbl">
+                <span>📁 ملف BIN الأصلي</span>
+                <span id="fileStatusPill" style="color:#1553a8">بانتظار الملف</span>
+              </label>
+              <label class="file-box" for="fileInput">
+                <span class="file-name-area">
+                  <span id="fileNameLabel">اختر ملف BIN من جهازك...</span>
+                  <span class="size-chip" id="fileBytesChip">0 B</span>
+                </span>
+                <span class="btn-file-pick">📂 اختيار</span>
+              </label>
+              <input class="hidden-input" type="file" id="fileInput" accept=".bin,*/*">
+            </div>
 
-  <!-- Card 2: Scan, Table & Actions -->
-  <section class="card">
-    <div class="card-header">
-      <span>🔍</span>
-      <span>معرّفات ID المكتشفة و SPHE CRC</span>
-    </div>
-    <div class="card-body">
+            <!-- Single-Bar Processor Dropdown -->
+            <div class="ctrl-group">
+              <label class="lbl">
+                <span>🧠 المعالج النشط</span>
+                <span style="color:#1553a8">اضغط للتغيير</span>
+              </label>
+              <div class="proc-select" id="procDropdown">
+                <button class="proc-bar-btn" id="procTrigger" type="button">
+                  <span class="proc-bar-main">
+                    <span id="activeProcLabel">2507 · قياسي</span>
+                  </span>
+                  <span class="proc-bar-right">
+                    <span class="proc-badge-hex" id="activeProcOffset">0x7FFE0</span>
+                    <span class="caret-ico">▼</span>
+                  </span>
+                </button>
 
-      <div class="controls-bar">
-        <div class="checks-group">
-          <label class="custom-check">
-            <input type="checkbox" id="vVerify" checked>
-            <span>التحقق من الملف بعد الحفظ</span>
-          </label>
-          <label class="custom-check">
-            <input type="checkbox" id="vCrc" checked>
-            <span>إصلاح SPHE CRC بعد نسخ ID</span>
-          </label>
-        </div>
+                <div class="proc-popover" id="procMenu">
+                  <button class="proc-item" type="button" data-proc="1506_4">
+                    <div>
+                      <strong>1506 · 4 ميجا</strong>
+                      <small>تصفير الخانات 4 → 8</small>
+                    </div>
+                    <code>0x1A000</code>
+                  </button>
+                  <button class="proc-item" type="button" data-proc="1506_8">
+                    <div>
+                      <strong>1506 · 8 ميجا</strong>
+                      <small>3 مفاتيح جاهزة (K1 / K2 / K3)</small>
+                    </div>
+                    <code>0x7FFE0</code>
+                  </button>
+                  <button class="proc-item active" type="button" data-proc="2507">
+                    <div>
+                      <strong>2507</strong>
+                      <small>مفتاح قياسي جاهز</small>
+                    </div>
+                    <code>0x7FFE0</code>
+                  </button>
+                  <button class="proc-item" type="button" data-proc="2517">
+                    <div>
+                      <strong>2517</strong>
+                      <small>مفتاح قياسي جاهز</small>
+                    </div>
+                    <code>0x7FFE0</code>
+                  </button>
+                </div>
+              </div>
+            </div>
 
-        <div class="scan-group">
-          <button id="scanVanilla" class="btn btn-blue">
-            <span>🔍</span>
-            <span>فحص واكتشاف IDs</span>
-          </button>
+            <!-- Offset -->
+            <div class="ctrl-group">
+              <label class="lbl" for="offsetInput">
+                <span>🎯 إزاحة الـ ID</span>
+                <span>Hex</span>
+              </label>
+              <div class="inline-combo">
+                <input class="hex-field" id="offsetInput" value="0x7FFE0" aria-label="offset">
+                <button class="gloss-btn g-blue" id="showBtn" type="button">عرض</button>
+              </div>
+            </div>
 
-          <div class="len-box">
-            <label for="vLen">طول ID (بايت):</label>
-            <input id="vLen" type="number" min="1" max="64" value="5">
+            <!-- Search -->
+            <div class="ctrl-group">
+              <label class="lbl" for="patternInput">
+                <span>🔎 البحث الذكي بنمط HEX</span>
+                <span>Auto-Locate</span>
+              </label>
+              <div class="inline-combo">
+                <input class="hex-field" id="patternInput" value="3F 17 C7 36 BE 09 98 19 4A 11 DA BD 46 D3 22 4D B7 47 A7 5F 30 A1 13 95 A8 D0 01 78 7E E6 A6 3D">
+                <button class="gloss-btn g-blue" id="searchBtn" type="button">بحث</button>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="table-wrap">
-        <table id="scanTable">
-          <thead>
-            <tr>
-              <th>المصدر</th>
-              <th>التوقيع</th>
-              <th>إزاحة التوقيع</th>
-              <th>إزاحة ID</th>
-              <th>القيمة</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td colspan="5" class="empty-msg">لم يتم الفحص بعد...</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="actions-bar">
-        <div class="output-name-group">
-          <label for="vOutputName"> اسم التعديل  :</label>
-          <div class="input-with-icon">
-            <input id="vOutputName" type="text" value="" placeholder="Vanilla_ID_Modified">
-            <span class="edit-ico">✏️</span>
+      <section class="panel-card clip-overflow">
+        <div class="telemetry-strip">
+          <div class="tele-cell">
+            <span>المعالج:</span>
+            <b class="ar" id="tblProc">2507</b>
+          </div>
+          <div class="tele-cell">
+            <span>إزاحة الـ ID:</span>
+            <b id="tblOffset">0x7FFE0</b>
+          </div>
+          <div class="tele-cell">
+            <span>عنوان السطر 1:</span>
+            <b id="row1Addr">—</b>
+          </div>
+          <div class="tele-cell">
+            <span>عنوان السطر 2:</span>
+            <b id="row2Addr">—</b>
+          </div>
+          <div class="tele-cell">
+            <span>الحالة:</span>
+            <b class="ar" id="tblState">بانتظار الملف</b>
           </div>
         </div>
 
-        <div class="buttons-cluster">
-          <button id="vCopy" class="btn btn-green">
-            <span>📥</span>
-            <span>نسخ ID وحفظ BIN</span>
-          </button>
-          <button id="vCopyBlock" class="btn btn-purple">
-            <span>📋</span>
-            <span>نسخ كتلة 256 بايت</span>
-          </button>
-          <button id="vRepair" class="btn btn-orange">
-            <span>🔧</span>
-            <span>إصلاح CRC فقط</span>
-          </button>
+        <div class="card-inner">
+          <div class="matrix-grid" id="hexEditorsGrid">
+            <div class="hex-terminal">
+              <div class="term-bar">
+                <div class="term-dots">
+                  <i style="background:#ff5f56"></i>
+                  <i style="background:#ffbd2e"></i>
+                  <i style="background:#27c93f"></i>
+                  <span style="margin-right:4px">السطر الأول · 16 بايت</span>
+                </div>
+                <span class="term-badge" id="line1Counter">0 / 16 BYTES</span>
+              </div>
+              <textarea class="term-input" id="line1" spellcheck="false" placeholder="سيظهر السطر الأول هنا عند عرض الإزاحة أو البحث..."></textarea>
+            </div>
+
+            <div class="hex-terminal" id="line2Wrap">
+              <div class="term-bar">
+                <div class="term-dots">
+                  <i style="background:#ff5f56"></i>
+                  <i style="background:#ffbd2e"></i>
+                  <i style="background:#27c93f"></i>
+                  <span style="margin-right:4px">السطر الثاني · 16 بايت</span>
+                </div>
+                <span class="term-badge" id="line2Counter">0 / 16 BYTES</span>
+              </div>
+              <textarea class="term-input" id="line2" spellcheck="false" placeholder="سيظهر السطر الثاني هنا عند عرض الإزاحة أو البحث..."></textarea>
+            </div>
+          </div>
+
+          <div class="bottom-dock">
+            <div class="dock-keys" id="actions"></div>
+
+            <div class="dock-save">
+              <div class="filename-pill">
+                <span>اسم الحفظ:</span>
+                <input id="saveBaseName" value="Mohamed_Tukhey_edited" aria-label="output file name">
+                <span style="font-family:'Space Mono',monospace">.bin</span>
+              </div>
+              <button class="gloss-btn g-green" id="saveBtn" type="button">
+                <span>💾</span>
+                <span>حفظ كملف BIN جديد</span>
+              </button>
+            </div>
+          </div>
         </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Status Banner -->
-  <div class="status-banner" id="vStatusBox">
-    <div class="status-icon" id="vStatusIcon">✓</div>
-    <div class="status-text" id="vStatus">جاهز للاستخدام ...</div>
-  </div>
-
-</main>
-
-<!-- ==================== FOOTER ==================== -->
-<footer class="app-footer">
-  <div class="footer-inner">
-    <div class="footer-item">
-      <span>تعمل على جميع الأجهزة</span>
-      <span>🤖</span>
+      </section>
     </div>
 
-    <div class="footer-item">
-      <span>أداة قوية وسهلة لإدارة وتعديل ملفات الفانيلا</span>
+    <!-- ==================== TAB 2: VANILLA TOOLS ==================== -->
+    <div class="tab-panel" id="panel-vanilla">
+      <section class="panel-card clip-overflow">
+        <div class="card-top">
+          <span>🎛️ شريط تحكم الفانيلا (الأصلي · المستهدف · طول ID · الفحص)</span>
+          <span class="tag" id="vMetaTag">SPHE · BIN_0S</span>
+        </div>
+
+        <div class="card-inner">
+          <div class="vanilla-files-grid" style="margin-bottom:12px;">
+            <div class="ctrl-group">
+              <label class="lbl" for="vOrig">
+                <span>📁 ملف الفانيلا الأصلي</span>
+                <span id="vOrigBadge" style="color:#1553a8">Source BIN</span>
+              </label>
+              <label class="file-box" for="vOrig">
+                <span class="file-name-area">
+                  <span id="vOrigInfo">اختر ملف BIN من جهازك...</span>
+                </span>
+                <span class="btn-file-pick">📂 اختيار</span>
+              </label>
+              <input class="hidden-input" type="file" id="vOrig" accept=".bin,.BIN,.rom,.ROM,.img,.IMG,application/octet-stream">
+            </div>
+
+            <div class="ctrl-group">
+              <label class="lbl" for="vTarget">
+                <span>📁 ملف الفانيلا المستهدف</span>
+                <span id="vTargetBadge" style="color:#1553a8">Target BIN</span>
+              </label>
+              <label class="file-box" for="vTarget">
+                <span class="file-name-area">
+                  <span id="vTargetInfo">اختر ملف BIN من جهازك...</span>
+                </span>
+                <span class="btn-file-pick">📂 اختيار</span>
+              </label>
+              <input class="hidden-input" type="file" id="vTarget" accept=".bin,.BIN,.rom,.ROM,.img,.IMG,application/octet-stream">
+            </div>
+          </div>
+
+          <div class="vanilla-controls-bar" style="margin-bottom:0;">
+            <div class="checks-group">
+              <label class="custom-check">
+                <input type="checkbox" id="vVerify" checked>
+                <span>التحقق من الملف بعد الحفظ</span>
+              </label>
+              <label class="custom-check">
+                <input type="checkbox" id="vCrc" checked>
+                <span>إصلاح SPHE CRC بعد نسخ ID</span>
+              </label>
+            </div>
+
+            <div class="scan-group">
+              <div class="len-box">
+                <label for="vLen">طول ID (بايت):</label>
+                <input id="vLen" type="number" min="1" max="64" value="5">
+              </div>
+
+              <button id="scanVanilla" class="gloss-btn g-blue" type="button">
+                <span>🔍</span>
+                <span>فحص واكتشاف IDs</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-card clip-overflow">
+        <div class="telemetry-strip">
+          <div class="tele-cell">
+            <span>الأصلي:</span>
+            <b class="ar" id="vTeleOrig">غير محمّل</b>
+          </div>
+          <div class="tele-cell">
+            <span>المستهدف:</span>
+            <b class="ar" id="vTeleTarget">غير محمّل</b>
+          </div>
+          <div class="tele-cell">
+            <span>طول ID:</span>
+            <b id="vTeleLen">5 BYTES</b>
+          </div>
+          <div class="tele-cell">
+            <span>السجلات:</span>
+            <b id="vTeleCount">0</b>
+          </div>
+          <div class="tele-cell">
+            <span>CRC32:</span>
+            <b class="ar" id="vTeleCrc">تلقائي</b>
+          </div>
+        </div>
+
+        <div class="card-inner">
+          <div class="table-wrap">
+            <table class="vanilla-table" id="scanTable">
+              <thead>
+                <tr>
+                  <th>المصدر</th>
+                  <th>التوقيع</th>
+                  <th>إزاحة التوقيع</th>
+                  <th>إزاحة ID</th>
+                  <th>القيمة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="5" class="empty-msg">لم يتم الفحص بعد...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bottom-dock">
+            <div class="dock-keys">
+              <button id="vCopy" class="gloss-btn g-green" type="button">
+                <span>📥</span>
+                <span>نسخ ID وحفظ BIN</span>
+              </button>
+              <button id="vCopyBlock" class="gloss-btn g-purple" type="button">
+                <span>📋</span>
+                <span>نسخ كتلة 256 بايت</span>
+              </button>
+              <button id="vRepair" class="gloss-btn g-orange" type="button">
+                <span>🔧</span>
+                <span>إصلاح CRC فقط</span>
+              </button>
+            </div>
+
+            <div class="dock-save">
+              <div class="filename-pill">
+                <span>اسم التعديل:</span>
+                <input id="vOutputName" type="text" value="" placeholder="Vanilla_ID_Modified">
+                <span style="font-family:'Space Mono',monospace">.bin</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <div class="footer-item" style="direction: ltr;">
-      <span>⭐</span>
+    <!-- Shared Status Strip -->
+    <div class="status-strip" id="statusBox">
+      <div class="status-check" id="statusIcon">✓</div>
+      <span id="status">جاهز للاستخدام ...</span>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="brand-footer">
+    <div class="gold">
+      <span>★</span>
       <span>Mohamed_Tukhey © 2026</span>
     </div>
-  </div>
-</footer>
+    <div>واجهة موحدة لمعالجة ملفات BIN وتعديل الـ ID وأدوات الفانيلا</div>
+  </footer>
+</div>
 
-<!-- ==================== LOGIC SCRIPT ==================== -->
+<div class="toast" id="toast"></div>
+
 <script>
-'use strict';
-const $ = id => document.getElementById(id);
-const files = { vOrig: null, vTarget: null };
-let scanResults = [];
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const byId = id => document.getElementById(id);
 
-const fmt = n => Number(n).toLocaleString('en-US');
-const hex = n => '0x' + Number(n).toString(16).toUpperCase().padStart(8, '0');
-const bytesHex = a => Array.from(a, x => x.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+/* ================= SHARED STATUS & TOAST ================= */
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove('show'), 2500);
+}
 
-function status(msg, kind = '') {
-  const e = $('vStatus');
-  const box = $('vStatusBox');
-  const ico = $('vStatusIcon');
-  e.textContent = msg;
-  box.className = 'status-banner ' + kind;
+function setStatus(msg, kind = '') {
+  const box = $('#statusBox');
+  const ico = $('#statusIcon');
+  $('#status').textContent = msg;
+  box.className = 'status-strip ' + kind;
   ico.textContent = kind === 'bad' ? '!' : '✓';
 }
 
-function setInfo(id, f) {
-  const el = $(id);
+/* ================= MODE TAB SWITCHING ================= */
+let activeTab = 'sunplus';
+
+$$('.mode-tab').forEach(tab => {
+  tab.onclick = () => {
+    activeTab = tab.dataset.tab;
+    $$('.mode-tab').forEach(t => t.classList.toggle('active', t === tab));
+    $$('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + activeTab));
+  };
+});
+
+/* ================= TAB 1: SUNPLUS ID LOGIC ================= */
+let state = {
+  proc: '2507',
+  bytes: null,
+  match: -1,
+  path: ''
+};
+
+const cfg = {
+  '1506_4': {
+    name: '1506 4 ميجا',
+    shortDesc: '1506 · 4 ميجا',
+    offset: 0x1A000,
+    one: true,
+    buttons: [
+      { id: 'zero', title: 'مفتاح 1506', sub: 'تصفير 4 → 8', cls: 'g-orange' }
+    ]
+  },
+  '1506_8': {
+    name: '1506 8 ميجا',
+    shortDesc: '1506 · 8 ميجا',
+    offset: 0x7FFE0,
+    buttons: [
+      { id: 'k1', title: 'مفتاح 1', sub: '1506 8M', cls: 'g-blue', a: '79 E4 8C 80 65 D1 D7 B9 29 1D F5 9D 57 EA 88 05', b: '50 33 96 18 75 DB 17 C1 A3 E8 8B A2 57 3A C5 C9' },
+      { id: 'k2', title: 'مفتاح 2', sub: '1506 8M', cls: 'g-purple', a: '1D 41 15 7C AB 64 B5 03 6B 66 41 C7 F0 6F 3A D5', b: 'C0 FB 44 BD 6E 43 16 65 C7 2E 54 C3 FA 75 6E 1D' },
+      { id: 'k3', title: 'مفتاح 3', sub: 'Reset', cls: 'g-orange', a: 'FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF', b: 'FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF' }
+    ]
+  },
+  '2507': {
+    name: '2507',
+    shortDesc: '2507 · قياسي',
+    offset: 0x7FFE0,
+    buttons: [
+      { id: 'p2507', title: 'مفتاح 2507', sub: 'Standard preset', cls: 'g-green', a: 'AB 3F 70 AB 30 3D 9A 77 59 7B 80 8A 02 82 19 ED', b: '7D E8 82 F6 DE D2 22 A0 E9 DB EC A2 FD 2C 52 7D' }
+    ]
+  },
+  '2517': {
+    name: '2517',
+    shortDesc: '2517 · قياسي',
+    offset: 0x7FFE0,
+    buttons: [
+      { id: 'p2517', title: 'مفتاح 2517', sub: 'Standard preset', cls: 'g-purple', a: '73 11 64 A1 7C 31 96 77 12 D6 86 D3 AA A1 5E B1', b: '7D E8 82 F6 DE D2 22 A0 E9 DB EC A2 FD 2C 52 7D' }
+    ]
+  }
+};
+
+function parseHex(str) {
+  const parts = str.replaceAll(',', ' ').trim().split(/\s+/).filter(Boolean);
+  if (!parts.length || parts.some(x => !/^[0-9a-fA-F]{2}$/.test(x))) {
+    throw new Error('صيغة Hex غير صحيحة');
+  }
+  return Uint8Array.from(parts.map(x => parseInt(x, 16)));
+}
+
+function fmtBytes(arr, start, count) {
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    out.push(start + i < arr.length ? arr[start + i].toString(16).padStart(2, '0').toUpperCase() : '--');
+  }
+  return out.join(' ');
+}
+
+function offHex(n) {
+  return '0x' + n.toString(16).toUpperCase();
+}
+
+function updateByteCounters() {
+  const v1 = $('#line1').value.trim();
+  if (!v1) {
+    $('#line1Counter').textContent = '0 / 16 BYTES';
+  } else {
+    try {
+      $('#line1Counter').textContent = `${parseHex(v1).length} / 16 BYTES`;
+    } catch {
+      $('#line1Counter').textContent = 'INVALID HEX';
+    }
+  }
+
+  if (!cfg[state.proc].one) {
+    const v2 = $('#line2').value.trim();
+    if (!v2) {
+      $('#line2Counter').textContent = '0 / 16 BYTES';
+    } else {
+      try {
+        $('#line2Counter').textContent = `${parseHex(v2).length} / 16 BYTES`;
+      } catch {
+        $('#line2Counter').textContent = 'INVALID HEX';
+      }
+    }
+  }
+}
+
+function selectProcessor(procKey, fromOpen = false) {
+  state.proc = procKey;
+  const c = cfg[procKey];
+
+  $$('.proc-item').forEach(opt => opt.classList.toggle('active', opt.dataset.proc === procKey));
+
+  $('#activeProcLabel').textContent = c.shortDesc;
+  $('#activeProcOffset').textContent = offHex(c.offset);
+  $('#offsetInput').value = offHex(c.offset);
+  $('#tblProc').textContent = c.name;
+  $('#tblOffset').textContent = offHex(c.offset);
+
+  $('#line2Wrap').style.display = c.one ? 'none' : 'block';
+  $('#hexEditorsGrid').classList.toggle('single-line', !!c.one);
+
+  const actionsBox = $('#actions');
+  actionsBox.innerHTML = '';
+  c.buttons.forEach(btnCfg => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `gloss-btn ${btnCfg.cls}`;
+    b.innerHTML = `<span>🔑</span><span>${btnCfg.title}</span><small style="opacity:.88">(${btnCfg.sub})</small>`;
+    b.onclick = () => applyAction(btnCfg);
+    actionsBox.appendChild(b);
+  });
+
+  if (state.bytes && fromOpen) {
+    showOffset(c.offset);
+    setStatus(`تم تحميل الملف · المعالج ${c.name} · الإزاحة ${offHex(c.offset)}`);
+  }
+  updateByteCounters();
+}
+
+function showOffset(n) {
+  if (!state.bytes) {
+    toast('افتح ملف BIN أولًا');
+    return;
+  }
+  n = Number(n);
+  if (!Number.isFinite(n) || n < 0 || n >= state.bytes.length) {
+    toast('الإزاحة غير صحيحة أو خارج حجم الملف');
+    return;
+  }
+  n = Math.floor(n / 16) * 16;
+  state.match = n;
+
+  $('#offsetInput').value = offHex(n);
+  $('#tblOffset').textContent = offHex(n);
+  $('#line1').value = fmtBytes(state.bytes, n, 16);
+  $('#line2').value = cfg[state.proc].one ? '' : fmtBytes(state.bytes, n + 16, 16);
+  $('#row1Addr').textContent = offHex(n);
+  $('#row2Addr').textContent = cfg[state.proc].one ? '—' : offHex(n + 16);
+  $('#tblState').textContent = `معروض (${offHex(n)})`;
+
+  updateByteCounters();
+  setStatus(`تم عرض بيانات الـ ID عند ${offHex(n)}`);
+}
+
+function applyAction(x) {
+  if (!state.bytes) {
+    toast('افتح ملف BIN أولًا');
+    return;
+  }
+  const c = cfg[state.proc];
+
+  if (x.id === 'zero') {
+    if (state.match < 0) {
+      toast('اعرض الـ ID أولًا');
+      return;
+    }
+    const a = parseHex($('#line1').value);
+    for (let i = 3; i < 8; i++) a[i] = 0;
+    $('#line1').value = fmtBytes(a, 0, 16);
+    state.bytes.set(a, state.match);
+    updateByteCounters();
+    $('#tblState').textContent = 'تصفير 4 → 8';
+    setStatus('تم تطبيق مفتاح 1506 وتصفير الخانات 4 إلى 8 فقط — اضغط حفظ');
+    toast('تم تصفير الخانات المطلوبة');
+    return;
+  }
+
+  const a = parseHex(x.a);
+  const b = parseHex(x.b);
+  if (state.bytes.length < c.offset + 32) {
+    toast('الملف أصغر من الإزاحة المطلوبة');
+    return;
+  }
+  state.bytes.set(a, c.offset);
+  state.bytes.set(b, c.offset + 16);
+  showOffset(c.offset);
+  $('#tblState').textContent = `تم تطبيق ${x.title}`;
+  setStatus(`تم تطبيق ${x.title} عند ${offHex(c.offset)} — اضغط حفظ`);
+  toast(`تم تطبيق ${x.title}`);
+}
+
+function saveNew() {
+  if (!state.bytes || state.match < 0) {
+    toast('اعرض الـ ID أو نفذ مفتاحًا أولًا');
+    return;
+  }
+  try {
+    const a = parseHex($('#line1').value);
+    if (a.length !== 16) throw new Error('السطر الأول يحتاج 16 بايت');
+
+    const out = new Uint8Array(state.bytes);
+    out.set(a, state.match);
+
+    if (!cfg[state.proc].one) {
+      const b = parseHex($('#line2').value);
+      if (b.length !== 16) throw new Error('السطر الثاني يحتاج 16 بايت');
+      out.set(b, state.match + 16);
+    }
+
+    const rawBase = ($('#saveBaseName').value || (state.path || 'file').replace(/\.bin$/i, '') + '_edited')
+      .replace(/\.bin$/i, '')
+      .trim() || 'edited_output';
+
+    const blob = new Blob([out], { type: 'application/octet-stream' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${rawBase}.bin`;
+    link.click();
+    URL.revokeObjectURL(url);
+
+    $('#tblState').textContent = 'تم الحفظ بنجاح';
+    setStatus(`تم إنشاء الملف الجديد (${rawBase}.bin) بنجاح دون المساس بالملف الأصلي`);
+    toast('تم الحفظ دون تعديل الأصل');
+  } catch (err) {
+    toast(err.message);
+  }
+}
+
+const procDropdown = $('#procDropdown');
+$('#procTrigger').onclick = e => {
+  e.stopPropagation();
+  procDropdown.classList.toggle('open');
+};
+
+$$('.proc-item').forEach(opt => {
+  opt.onclick = () => {
+    selectProcessor(opt.dataset.proc, !!state.bytes);
+    procDropdown.classList.remove('open');
+  };
+});
+
+document.addEventListener('click', e => {
+  if (!procDropdown.contains(e.target)) {
+    procDropdown.classList.remove('open');
+  }
+});
+
+$('#fileInput').onchange = e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    state.bytes = new Uint8Array(reader.result);
+    state.path = f.name;
+    $('#fileNameLabel').textContent = f.name;
+    $('#fileNameLabel').classList.add('loaded');
+    $('#fileStatusPill').textContent = 'جاهز';
+    $('#fileBytesChip').textContent = `${(state.bytes.length / 1024).toFixed(0)} KB`;
+    $('#fileSizeMeta').textContent = `${state.bytes.length.toLocaleString()} BYTES`;
+    $('#saveBaseName').value = f.name.replace(/\.bin$/i, '') + '_edited';
+    selectProcessor(state.proc, true);
+    toast('تم تحميل الملف وعرض بيانات الـ ID');
+  };
+  reader.readAsArrayBuffer(f);
+};
+
+$('#showBtn').onclick = () => showOffset(parseInt($('#offsetInput').value.replace(/^0x/i, ''), 16) || 0);
+
+$('#searchBtn').onclick = () => {
+  if (!state.bytes) {
+    toast('افتح ملف BIN أولًا');
+    return;
+  }
+  try {
+    const p = parseHex($('#patternInput').value);
+    let hit = -1;
+    for (let i = 0; i + p.length <= state.bytes.length; i++) {
+      let ok = true;
+      for (let j = 0; j < p.length; j++) {
+        if (state.bytes[i + j] !== p[j]) {
+          ok = false;
+          break;
+        }
+      }
+      if (ok) {
+        hit = i;
+        break;
+      }
+    }
+    if (hit < 0) {
+      $('#tblState').textContent = 'غير موجود';
+      setStatus('لم يتم العثور على النمط داخل الملف');
+      toast('النمط غير موجود');
+      return;
+    }
+    showOffset(hit);
+    $('#tblState').textContent = `مطابقة ${offHex(hit)}`;
+    setStatus(`تم العثور على النمط عند ${offHex(state.match)}`);
+    toast(`تم العثور على النمط عند ${offHex(state.match)}`);
+  } catch (err) {
+    toast(err.message);
+  }
+};
+
+$('#line1').oninput = updateByteCounters;
+$('#line2').oninput = updateByteCounters;
+$('#saveBtn').onclick = saveNew;
+
+/* ================= TAB 2: VANILLA TOOLS LOGIC ================= */
+const vFiles = { vOrig: null, vTarget: null };
+let scanResults = [];
+
+const fmtNum = n => Number(n).toLocaleString('en-US');
+const hex8 = n => '0x' + Number(n).toString(16).toUpperCase().padStart(8, '0');
+const bytesHex = a => Array.from(a, x => x.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+
+function setVInfo(id, f) {
+  const el = byId(id);
   if (f) {
-    el.textContent = `${f.name} · ${fmt(f.data.length)} bytes`;
-    el.classList.add('has-file');
+    el.textContent = `${f.name} · ${fmtNum(f.data.length)} bytes`;
+    el.classList.add('loaded');
   } else {
     el.textContent = 'اختر ملف BIN من جهازك...';
-    el.classList.remove('has-file');
+    el.classList.remove('loaded');
   }
+}
+
+function updateVTelemetry() {
+  byId('vTeleOrig').textContent = vFiles.vOrig ? `${(vFiles.vOrig.data.length / 1024).toFixed(0)} KB` : 'غير محمّل';
+  byId('vTeleTarget').textContent = vFiles.vTarget ? `${(vFiles.vTarget.data.length / 1024).toFixed(0)} KB` : 'غير محمّل';
+  byId('vTeleLen').textContent = `${byId('vLen').value || 5} BYTES`;
+  byId('vTeleCount').textContent = String(scanResults.length);
+  byId('vTeleCrc').textContent = byId('vCrc').checked ? 'إصلاح مفعّل' : 'إيقاف';
 }
 
 function downloadBin(data, name) {
@@ -795,8 +1637,8 @@ function downloadBin(data, name) {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
-function outputName() {
-  let n = ($('vOutputName').value || '').trim();
+function vOutputName() {
+  let n = (byId('vOutputName').value || '').trim();
   if (!n) throw Error('اكتب اسم التعديل أولاً.');
   n = n.replace(/[\\/:*?"<>|]/g, '_').replace(/\.bin$/i, '').trim();
   if (!n || n === '.' || n === '..') throw Error('اسم الملف غير صالح.');
@@ -840,13 +1682,13 @@ function repairSPHE(data) {
 }
 
 function getIdLen() {
-  const n = Number($('vLen').value);
+  const n = Number(byId('vLen').value);
   if (!Number.isInteger(n) || n < 1 || n > 64) throw Error('طول ID يجب أن يكون من 1 إلى 64 بايت.');
   return n;
 }
 
 function scanFile(key) {
-  const f = files[key];
+  const f = vFiles[key];
   if (!f) return [];
   const len = getIdLen();
   const out = [];
@@ -885,10 +1727,11 @@ function scanFile(key) {
 }
 
 function renderScan() {
-  const tb = $('scanTable').querySelector('tbody');
+  const tb = byId('scanTable').querySelector('tbody');
   tb.innerHTML = '';
   if (!scanResults.length) {
     tb.innerHTML = '<tr><td colspan="5" class="empty-msg">لم يتم العثور على سجلات مطابقة...</td></tr>';
+    updateVTelemetry();
     return;
   }
   for (const r of scanResults) {
@@ -896,8 +1739,8 @@ function renderScan() {
     const cols = [
       { txt: r.source, mono: false },
       { txt: r.signature, mono: true },
-      { txt: hex(r.sigOffset), mono: true },
-      { txt: hex(r.idOffset), mono: true },
+      { txt: hex8(r.sigOffset), mono: true },
+      { txt: hex8(r.idOffset), mono: true },
       { txt: r.value, mono: true }
     ];
     for (const c of cols) {
@@ -908,30 +1751,31 @@ function renderScan() {
     }
     tb.appendChild(tr);
   }
+  updateVTelemetry();
 }
 
-function refreshSummary() {
+function refreshVSummary() {
   const lines = [];
   for (const k of ['vOrig', 'vTarget']) {
-    const f = files[k];
+    const f = vFiles[k];
     if (!f) {
       lines.push((k === 'vOrig' ? 'الأصلي' : 'المستهدف') + ': لم يتم تحميله');
       continue;
     }
     const o = findSPHE(f.data);
-    lines.push(`${k === 'vOrig' ? 'الأصلي' : 'المستهدف'}: ${f.name} (${fmt(f.data.length)} بايت)`);
+    lines.push(`${k === 'vOrig' ? 'الأصلي' : 'المستهدف'}: ${f.name} (${fmtNum(f.data.length)} بايت)`);
     if (o >= 0 && o + 256 <= f.data.length) {
       const v = new DataView(f.data.buffer, f.data.byteOffset + o, 256).getUint32(252, true);
       const c = crc32mpeg(f.data.subarray(o, o + 252));
       lines.push('SPHE CRC: ' + (v === c ? 'سليم' : 'يحتاج إصلاح'));
     }
   }
-  if (files.vOrig && files.vTarget) {
+  if (vFiles.vOrig && vFiles.vTarget) {
     try {
       scanResults = [...scanFile('vOrig'), ...scanFile('vTarget')];
       renderScan();
-      const sSphe = findAll(files.vOrig.data, [0x53, 0x50, 0x48, 0x45]);
-      const dSphe = findAll(files.vTarget.data, [0x53, 0x50, 0x48, 0x45]);
+      const sSphe = findAll(vFiles.vOrig.data, [0x53, 0x50, 0x48, 0x45]);
+      const dSphe = findAll(vFiles.vTarget.data, [0x53, 0x50, 0x48, 0x45]);
       if (sSphe.length === 1 && dSphe.length === 1) {
         lines.push('تم اكتشاف SPHE في الملفين. جاهز لنسخ ID.');
       } else {
@@ -939,54 +1783,62 @@ function refreshSummary() {
       }
     } catch (_) {}
   }
-  status(lines.join('\n'), 'good');
+  updateVTelemetry();
+  setStatus(lines.join('\n'), 'good');
 }
 
-for (const [input, key, info] of [['vOrig', 'vOrig', 'vOrigInfo'], ['vTarget', 'vTarget', 'vTargetInfo']]) {
-  $(input).addEventListener('change', async e => {
+for (const [inputId, key, infoId, badgeId] of [
+  ['vOrig', 'vOrig', 'vOrigInfo', 'vOrigBadge'],
+  ['vTarget', 'vTarget', 'vTargetInfo', 'vTargetBadge']
+]) {
+  byId(inputId).addEventListener('change', async e => {
     const f = e.target.files && e.target.files[0];
     if (!f) return;
     try {
       const ab = await f.arrayBuffer();
       if (!ab.byteLength) throw Error('الملف فارغ.');
-      files[key] = { name: f.name, data: new Uint8Array(ab) };
-      setInfo(info, files[key]);
-      refreshSummary();
+      vFiles[key] = { name: f.name, data: new Uint8Array(ab) };
+      setVInfo(infoId, vFiles[key]);
+      byId(badgeId).textContent = 'جاهز';
+      refreshVSummary();
     } catch (err) {
-      status(err.message, 'bad');
+      setStatus(err.message, 'bad');
     }
   });
 }
 
-$('vLen').addEventListener('input', () => {
-  if (!files.vOrig && !files.vTarget) return;
+byId('vCrc').addEventListener('change', updateVTelemetry);
+
+byId('vLen').addEventListener('input', () => {
+  updateVTelemetry();
+  if (!vFiles.vOrig && !vFiles.vTarget) return;
   try {
     scanResults = [...scanFile('vOrig'), ...scanFile('vTarget')];
     renderScan();
   } catch (_) {}
 });
 
-$('scanVanilla').onclick = () => {
+byId('scanVanilla').onclick = () => {
   try {
-    if (!files.vOrig && !files.vTarget) throw Error('حمّل ملفاً واحداً على الأقل للفحص.');
+    if (!vFiles.vOrig && !vFiles.vTarget) throw Error('حمّل ملفاً واحداً على الأقل للفحص.');
     getIdLen();
     scanResults = [...scanFile('vOrig'), ...scanFile('vTarget')];
     renderScan();
-    status(`اكتمل الفحص: تم العثور على ${scanResults.length} سجل ID.`, 'good');
+    setStatus(`اكتمل الفحص: تم العثور على ${scanResults.length} سجل ID.`, 'good');
   } catch (e) {
-    status(e.message, 'bad');
+    setStatus(e.message, 'bad');
   }
 };
 
-$('vCopy').onclick = () => {
+byId('vCopy').onclick = () => {
   try {
-    if (!files.vOrig || !files.vTarget) throw Error('حمّل السوفت الأصلي أولاً ثم السوفت المستهدف.');
+    if (!vFiles.vOrig || !vFiles.vTarget) throw Error('حمّل السوفت الأصلي أولاً ثم السوفت المستهدف.');
     const len = getIdLen();
     scanResults = [...scanFile('vOrig'), ...scanFile('vTarget')];
     renderScan();
 
-    const sSphe = findAll(files.vOrig.data, [0x53, 0x50, 0x48, 0x45]);
-    const dSphe = findAll(files.vTarget.data, [0x53, 0x50, 0x48, 0x45]);
+    const sSphe = findAll(vFiles.vOrig.data, [0x53, 0x50, 0x48, 0x45]);
+    const dSphe = findAll(vFiles.vTarget.data, [0x53, 0x50, 0x48, 0x45]);
 
     if (sSphe.length !== 1 || dSphe.length !== 1) {
       throw Error('يجب اكتشاف SPHE مرة واحدة في كل ملف.');
@@ -994,42 +1846,42 @@ $('vCopy').onclick = () => {
 
     const so = sSphe[0] + 0x17;
     const to = dSphe[0] + 0x17;
-    if (so + len > files.vOrig.data.length || to + len > files.vTarget.data.length) {
+    if (so + len > vFiles.vOrig.data.length || to + len > vFiles.vTarget.data.length) {
       throw Error('نطاق SPHE ID خارج حدود أحد الملفين.');
     }
 
-    const srcSpheId = files.vOrig.data.subarray(so, so + len);
-    const out = new Uint8Array(files.vTarget.data);
+    const srcSpheId = vFiles.vOrig.data.subarray(so, so + len);
+    const out = new Uint8Array(vFiles.vTarget.data);
     out.set(srcSpheId, to);
 
-    const sBin = findAll(files.vOrig.data, [0x42, 0x49, 0x4e, 0x5f, 0x30, 0x53]);
-    const dBin = findAll(files.vTarget.data, [0x42, 0x49, 0x4e, 0x5f, 0x30, 0x53]);
+    const sBin = findAll(vFiles.vOrig.data, [0x42, 0x49, 0x4e, 0x5f, 0x30, 0x53]);
+    const dBin = findAll(vFiles.vTarget.data, [0x42, 0x49, 0x4e, 0x5f, 0x30, 0x53]);
     let binMsg = 'BIN_0S: غير متوفر أو مكرر (تم النسخ عبر SPHE).';
     let db = -1;
 
     if (sBin.length === 1 && dBin.length === 1) {
       const sb = sBin[0] + 0x09;
       db = dBin[0] + 0x09;
-      if (sb + len <= files.vOrig.data.length && db + len <= files.vTarget.data.length) {
-        const srcBinId = files.vOrig.data.subarray(sb, sb + len);
+      if (sb + len <= vFiles.vOrig.data.length && db + len <= vFiles.vTarget.data.length) {
+        const srcBinId = vFiles.vOrig.data.subarray(sb, sb + len);
         for (let i = 0; i < len; i++) {
           if (srcBinId[i] !== srcSpheId[i]) {
             throw Error('نسختا ID (BIN_0S و SPHE) في السوفت الأصلي غير متطابقتين؛ أوقفنا النسخ لحماية السوفت.');
           }
         }
         out.set(srcBinId, db);
-        binMsg = `BIN_0S: ${hex(sb)} → ${hex(db)}`;
+        binMsg = `BIN_0S: ${hex8(sb)} → ${hex8(db)}`;
       }
     }
 
     let crcMsg = 'لم يتم تعديل CRC.';
-    if ($('vCrc').checked) {
+    if (byId('vCrc').checked) {
       const c = repairSPHE(out);
-      crcMsg = `تم إصلاح SPHE CRC: ${hex(c.old)} ← ${hex(c.value)}.`;
+      crcMsg = `تم إصلاح SPHE CRC: ${hex8(c.old)} ← ${hex8(c.value)}.`;
     }
 
-    if ($('vVerify').checked) {
-      if (out.length !== files.vTarget.data.length) throw Error('فشل التحقق من حجم الملف.');
+    if (byId('vVerify').checked) {
+      if (out.length !== vFiles.vTarget.data.length) throw Error('فشل التحقق من حجم الملف.');
       for (let i = 0; i < len; i++) {
         if (out[to + i] !== srcSpheId[i]) {
           throw Error('فشل التحقق من بايتات SPHE ID بعد النسخ.');
@@ -1040,59 +1892,62 @@ $('vCopy').onclick = () => {
       }
     }
 
-    const name = outputName();
+    const name = vOutputName();
     downloadBin(out, name);
-    files.vTarget = { name, data: out };
-    setInfo('vTargetInfo', files.vTarget);
-    refreshSummary();
-    status(
-      `تم نسخ ID بنجاح (${len} بايت).\nSPHE: ${hex(so)} → ${hex(to)}\n${binMsg}\nالقيمة: ${bytesHex(srcSpheId)}\n${crcMsg}\nتم تنزيل الملف: ${name}`,
+    vFiles.vTarget = { name, data: out };
+    setVInfo('vTargetInfo', vFiles.vTarget);
+    refreshVSummary();
+    setStatus(
+      `تم نسخ ID بنجاح (${len} بايت).\nSPHE: ${hex8(so)} → ${hex8(to)}\n${binMsg}\nالقيمة: ${bytesHex(srcSpheId)}\n${crcMsg}\nتم تنزيل الملف: ${name}`,
       'good'
     );
   } catch (e) {
-    status(e.message, 'bad');
+    setStatus(e.message, 'bad');
   }
 };
 
-$('vCopyBlock').onclick = () => {
+byId('vCopyBlock').onclick = () => {
   try {
-    if (!files.vOrig || !files.vTarget) throw Error('حمّل الملف الأصلي والمستهدف أولاً.');
-    const aMatches = findAll(files.vOrig.data, [0x53, 0x50, 0x48, 0x45]);
-    const bMatches = findAll(files.vTarget.data, [0x53, 0x50, 0x48, 0x45]);
+    if (!vFiles.vOrig || !vFiles.vTarget) throw Error('حمّل الملف الأصلي والمستهدف أولاً.');
+    const aMatches = findAll(vFiles.vOrig.data, [0x53, 0x50, 0x48, 0x45]);
+    const bMatches = findAll(vFiles.vTarget.data, [0x53, 0x50, 0x48, 0x45]);
     if (aMatches.length !== 1 || bMatches.length !== 1) throw Error('يجب وجود توقيع SPHE وحيد في كل ملف.');
     const a = aMatches[0], b = bMatches[0];
-    if (a + 256 > files.vOrig.data.length || b + 256 > files.vTarget.data.length) {
+    if (a + 256 > vFiles.vOrig.data.length || b + 256 > vFiles.vTarget.data.length) {
       throw Error('كتلة SPHE خارج حدود الملف.');
     }
-    const out = new Uint8Array(files.vTarget.data);
-    out.set(files.vOrig.data.subarray(a, a + 256), b);
-    if ($('vCrc').checked) repairSPHE(out);
-    const name = outputName();
+    const out = new Uint8Array(vFiles.vTarget.data);
+    out.set(vFiles.vOrig.data.subarray(a, a + 256), b);
+    if (byId('vCrc').checked) repairSPHE(out);
+    const name = vOutputName();
     downloadBin(out, name);
-    files.vTarget = { name, data: out };
-    setInfo('vTargetInfo', files.vTarget);
-    refreshSummary();
-    status('تم نسخ كتلة 256 بايت وتنزيل ' + name, 'good');
+    vFiles.vTarget = { name, data: out };
+    setVInfo('vTargetInfo', vFiles.vTarget);
+    refreshVSummary();
+    setStatus('تم نسخ كتلة 256 بايت وتنزيل ' + name, 'good');
   } catch (e) {
-    status(e.message, 'bad');
+    setStatus(e.message, 'bad');
   }
 };
 
-$('vRepair').onclick = () => {
+byId('vRepair').onclick = () => {
   try {
-    if (!files.vTarget) throw Error('حمّل السوفت المستهدف أولاً.');
-    const out = new Uint8Array(files.vTarget.data);
+    if (!vFiles.vTarget) throw Error('حمّل السوفت المستهدف أولاً.');
+    const out = new Uint8Array(vFiles.vTarget.data);
     const c = repairSPHE(out);
-    const name = outputName();
+    const name = vOutputName();
     downloadBin(out, name);
-    files.vTarget = { name, data: out };
-    setInfo('vTargetInfo', files.vTarget);
-    refreshSummary();
-    status(`تم إصلاح CRC عند ${hex(c.offset)} وتنزيل ${name}`, 'good');
+    vFiles.vTarget = { name, data: out };
+    setVInfo('vTargetInfo', vFiles.vTarget);
+    refreshVSummary();
+    setStatus(`تم إصلاح CRC عند ${hex8(c.offset)} وتنزيل ${name}`, 'good');
   } catch (e) {
-    status(e.message, 'bad');
+    setStatus(e.message, 'bad');
   }
 };
+
+selectProcessor('2507');
+updateVTelemetry();
 </script>
 </body>
 </html>
